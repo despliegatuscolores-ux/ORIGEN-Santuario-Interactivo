@@ -1,0 +1,2869 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="noche">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ORIGEN — Santuario Interactivo</title>
+  <meta name="description" content="Un santuario digital interactivo para elevar la presencia, la armonía y la claridad en todos los planos del ser. Sin escritura, 100% privado.">
+  <meta name="theme-color" content="#0C0B09" id="meta-theme-color">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='20' fill='%230C0B09'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23D9B573' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='32' r='8' fill='none' stroke='%23D9B573' stroke-width='1.2'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%23D9B573'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       ORIGEN — Santuario de Luz y Oro Antiguo
+       Design Tokens & Dual Themes (Noche Dorada / Alba Solar)
+       ========================================================================== */
+    :root, [data-theme="noche"] {
+      --bg-top: #0C0B09;
+      --bg-bottom: #16130F;
+      --surface: rgba(24, 21, 17, 0.78);
+      --surface-solid: #171410;
+      --surface-elevated: rgba(34, 29, 23, 0.88);
+      --border: rgba(217, 181, 115, 0.16);
+      --border-strong: rgba(217, 181, 115, 0.36);
+      --text: #F5EFE6;
+      --text-muted: #B5AA99;
+      --text-dim: #8A8070;
+      --gold: #D9B573;
+      --gold-bright: #EAD09B;
+      --gold-soft: rgba(217, 181, 115, 0.13);
+      --sage: #84A08A;
+      --sage-soft: rgba(132, 160, 138, 0.15);
+      --clay: #C88972;
+      --clay-soft: rgba(200, 137, 114, 0.16);
+      --mist: #839CB0;
+      --mist-soft: rgba(131, 156, 176, 0.15);
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      --grain-opacity: 0.032;
+      --nav-bg: rgba(15, 13, 10, 0.82);
+    }
+
+    [data-theme="alba"] {
+      --bg-top: #F6F0E6;
+      --bg-bottom: #ECE3D4;
+      --surface: rgba(255, 251, 243, 0.82);
+      --surface-solid: #FFFBF3;
+      --surface-elevated: rgba(255, 252, 246, 0.94);
+      --border: rgba(154, 110, 46, 0.19);
+      --border-strong: rgba(154, 110, 46, 0.42);
+      --text: #1E1A15;
+      --text-muted: #61574B;
+      --text-dim: #847868;
+      --gold: #9A6E2E;
+      --gold-bright: #7D561E;
+      --gold-soft: rgba(154, 110, 46, 0.11);
+      --sage: #58725E;
+      --sage-soft: rgba(88, 114, 94, 0.12);
+      --clay: #A3634E;
+      --clay-soft: rgba(163, 99, 78, 0.12);
+      --mist: #546E82;
+      --mist-soft: rgba(84, 110, 130, 0.12);
+      --shadow: 0 18px 50px rgba(70, 52, 28, 0.09);
+      --grain-opacity: 0.025;
+      --nav-bg: rgba(249, 244, 235, 0.86);
+    }
+
+    :root {
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --radius-sm: 14px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --nav-h: 72px;
+    }
+
+    /* ==========================================================================
+       RESET & BASE
+       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      font-family: var(--font-sans);
+      color: var(--text);
+      background: linear-gradient(170deg, var(--bg-top) 0%, var(--bg-bottom) 100%) fixed;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background 0.5s var(--ease), color 0.35s var(--ease);
+    }
+
+    /* Cinematic Grain Overlay */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: var(--grain-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    /* Sacred Geometry Backdrop Canvas */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    p { margin: 0; }
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button:focus-visible {
+      outline: 1.5px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ==========================================================================
+       SHELL, TOPBAR & DOCK NAVIGATION
+       ========================================================================== */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: max(14px, env(safe-area-inset-top)) 20px 12px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      color: var(--gold);
+    }
+
+    .brand-title {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: all 0.25s var(--ease);
+    }
+
+    .icon-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--gold);
+    }
+
+    .icon-pill svg { width: 15px; height: 15px; stroke-width: 1.3; }
+
+    .main-stage {
+      flex: 1;
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 12px 18px calc(var(--nav-h) + 42px + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 820px) {
+      .topbar { padding: 20px 36px 14px; }
+      .main-stage {
+        padding: 20px 32px calc(var(--nav-h) + 56px);
+      }
+    }
+
+    /* Bottom Floating Dock (Mobile & Desktop) */
+    .dock-nav {
+      position: fixed;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px;
+      width: min(94vw, 440px);
+      border-radius: 999px;
+      background: var(--nav-bg);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+    }
+
+    .dock-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 52px;
+      border-radius: 999px;
+      color: var(--text-muted);
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: all 0.28s var(--ease);
+    }
+
+    .dock-btn svg {
+      width: 19px;
+      height: 19px;
+      stroke-width: 1.25;
+      transition: transform 0.28s var(--ease);
+    }
+
+    .dock-btn.active {
+      color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .dock-btn.active svg {
+      transform: scale(1.06);
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      animation: sanctuaryIn 0.55s var(--ease);
+    }
+    .view.active { display: block; }
+
+    @keyframes sanctuaryIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ==========================================================================
+       TYPOGRAPHY & SANCTUARY COMPONENTS
+       ========================================================================== */
+    .kicker {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .display-title {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 6vw, 48px);
+      line-height: 1.08;
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    .question-text {
+      font-family: var(--font-serif);
+      font-size: clamp(23px, 4vw, 31px);
+      line-height: 1.28;
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      max-width: 560px;
+    }
+
+    .center-head {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 26px;
+    }
+
+    .sanctuary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #0C0B09;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: all 0.25s var(--ease);
+    }
+    [data-theme="alba"] .btn-gold { color: #FFFBF3; }
+    .btn-gold:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+    .btn-ghost-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      transition: all 0.25s var(--ease);
+    }
+    .btn-ghost-gold:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .btn-subtle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 8px 12px;
+      border-radius: 999px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    .btn-subtle:hover { color: var(--gold); background: var(--gold-soft); }
+
+    .stone-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      width: 100%;
+    }
+    @media (min-width: 640px) {
+      .stone-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .stone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      padding: 20px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: all 0.3s var(--ease);
+      backdrop-filter: blur(10px);
+    }
+    .stone:hover, .stone.selected {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      transform: translateY(-2px);
+    }
+    .stone-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: var(--text);
+    }
+    .stone-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      justify-content: center;
+    }
+
+    .chip {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      letter-spacing: 0.04em;
+      transition: all 0.25s var(--ease);
+    }
+    .chip:hover { border-color: var(--border-strong); color: var(--text); }
+    .chip.selected {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold-bright);
+    }
+    [data-theme="alba"] .chip.selected { color: var(--gold); }
+
+    /* ==========================================================================
+       1. UMBRAL (Orb & Guided Flow)
+       ========================================================================== */
+    .orb-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 6px 0 20px;
+      position: relative;
+      height: 150px;
+    }
+
+    .orb-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      animation: orbBreath 7.2s ease-in-out infinite;
+    }
+    .orb-ring.r1 { width: 138px; height: 138px; opacity: 0.28; }
+    .orb-ring.r2 { width: 106px; height: 106px; opacity: 0.45; animation-delay: -0.6s; }
+
+    .orb-core {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 35%, var(--gold-bright), var(--gold) 52%, rgba(217, 181, 115, 0.08) 100%);
+      box-shadow: 0 0 42px rgba(217, 181, 115, 0.34);
+      animation: orbBreath 7.2s ease-in-out infinite;
+    }
+
+    @keyframes orbBreath {
+      0%, 100% { transform: scale(0.92); opacity: 0.8; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    .umbral-step {
+      display: none;
+      animation: sanctuaryIn 0.5s var(--ease);
+    }
+    .umbral-step.active { display: block; }
+
+    .rec-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 20px;
+    }
+    @media (min-width: 680px) {
+      .rec-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .rec-box {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    details.principle-fold {
+      margin-top: 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      background: var(--surface);
+    }
+    details.principle-fold summary {
+      cursor: pointer;
+      list-style: none;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.principle-fold summary::-webkit-details-marker { display: none; }
+    details.principle-fold[open] summary { margin-bottom: 10px; }
+
+    /* ==========================================================================
+       2. RITUALES (Altar Cards & Fullscreen Overlay)
+       ========================================================================== */
+    .ritual-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 640px) {
+      .ritual-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .ritual-card {
+      text-align: left;
+      padding: 22px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: all 0.35s var(--ease);
+    }
+    .ritual-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+    .ritual-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ritual-glyph {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      background: var(--gold-soft);
+    }
+    .ritual-meta {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+    .ritual-name {
+      font-family: var(--font-serif);
+      font-size: 25px;
+      line-height: 1.15;
+      color: var(--text);
+    }
+    .ritual-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Fullscreen Immersive Ritual Mode */
+    .ritual-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: none;
+      flex-direction: column;
+      background: linear-gradient(170deg, var(--bg-top), var(--bg-bottom));
+      transition: background 1.4s var(--ease);
+      overflow-y: auto;
+    }
+    .ritual-overlay.open {
+      display: flex;
+      animation: sanctuaryIn 0.55s var(--ease);
+    }
+    .ritual-overlay.solar-glow {
+      background: radial-gradient(circle at 50% 42%, rgba(217, 168, 78, 0.34), #1A140B 62%, #0E0B07 100%);
+    }
+    [data-theme="alba"] .ritual-overlay.solar-glow {
+      background: radial-gradient(circle at 50% 42%, rgba(235, 198, 120, 0.55), #F6EFE2 68%, #EDE2CE 100%);
+    }
+
+    .ritual-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .ritual-canvas.interactive {
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .ritual-topbar {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: max(16px, env(safe-area-inset-top)) 20px 12px;
+    }
+
+    .ritual-body {
+      position: relative;
+      z-index: 4;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px 22px 44px;
+      max-width: 640px;
+      width: 100%;
+      margin: 0 auto;
+      gap: 20px;
+    }
+
+    .ritual-body.passthrough { pointer-events: none; }
+    .ritual-body.passthrough button,
+    .ritual-body.passthrough .chip-row { pointer-events: auto; }
+
+    /* Hold-to-Act Emblem */
+    .hold-orb {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--gold-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--gold);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      transition: transform 0.25s var(--ease);
+    }
+    .hold-orb.holding {
+      transform: scale(0.95);
+    }
+    .hold-orb svg.progress-ring {
+      position: absolute;
+      inset: -6px;
+      width: calc(100% + 12px);
+      height: calc(100% + 12px);
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+    .hold-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 0 18px;
+      line-height: 1.45;
+    }
+
+    /* Night Embers */
+    .ember-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      width: 100%;
+      max-width: 420px;
+    }
+    .ember-btn {
+      padding: 20px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(200, 137, 114, 0.45);
+      background: radial-gradient(circle at 50% 45%, rgba(217, 145, 92, 0.28), rgba(24, 21, 17, 0.7));
+      color: var(--text);
+      font-family: var(--font-serif);
+      font-size: 19px;
+      transition: all 0.6s var(--ease);
+    }
+    .ember-btn.extinguished {
+      opacity: 0.34;
+      border-color: var(--border);
+      background: transparent;
+      transform: scale(0.96);
+      filter: grayscale(0.6);
+    }
+
+    /* Mala Orbit */
+    .mala-stage {
+      width: 240px;
+      height: 240px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .mala-count {
+      font-family: var(--font-serif);
+      font-size: 52px;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    /* ==========================================================================
+       3. PLANOS (Harmonic Mandala & Detail Drawer)
+       ========================================================================== */
+    .mandala-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 6px 0 18px;
+    }
+    .mandala-svg {
+      width: 100%;
+      max-width: 390px;
+      height: auto;
+      overflow: visible;
+    }
+    .mandala-node {
+      cursor: pointer;
+      transition: transform 0.3s var(--ease);
+    }
+    .mandala-node:hover .node-halo {
+      stroke-opacity: 0.9;
+    }
+
+    .sub-tabs {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+    .sub-tab {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: all 0.25s var(--ease);
+    }
+    .sub-tab.active {
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .practice-item {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       4. SONIDO (Bowl, Landscapes, Breath Pacer, Timer)
+       ========================================================================== */
+    .bowl-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 0 16px;
+      gap: 16px;
+    }
+    .bowl-btn {
+      position: relative;
+      width: 184px;
+      height: 184px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: radial-gradient(circle at 42% 36%, rgba(217, 181, 115, 0.26), rgba(217, 181, 115, 0.04) 68%);
+      display: grid;
+      place-items: center;
+      transition: transform 0.22s var(--ease);
+    }
+    .bowl-btn:active { transform: scale(0.95); }
+    .bowl-ripple {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .bowl-ripple.pulse {
+      animation: bowlRing 2.6s var(--ease) forwards;
+    }
+    @keyframes bowlRing {
+      0% { transform: scale(1); opacity: 0.7; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+
+    .sound-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .sound-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .sound-tile {
+      padding: 16px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      text-align: left;
+      transition: all 0.25s var(--ease);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .sound-tile.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+    .sound-tile strong { font-family: var(--font-serif); font-size: 18px; font-weight: 500; }
+    .sound-tile span { font-size: 11px; color: var(--text-muted); }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 3px;
+      background: var(--border-strong);
+      border-radius: 99px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid var(--surface-solid);
+      cursor: pointer;
+    }
+
+    .breath-orb {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: radial-gradient(circle, var(--gold-soft), transparent 72%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 1s linear;
+      margin: 26px auto;
+    }
+
+    /* ==========================================================================
+       5. MODALS (Las 8 Llaves & Mi Senda)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      background: rgba(8, 7, 5, 0.64);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 0;
+    }
+    @media (min-width: 720px) {
+      .modal-backdrop { align-items: center; padding: 24px; }
+    }
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.28s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 720px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 26px 26px 0 0;
+      padding: 24px 22px 34px;
+      box-shadow: var(--shadow);
+      animation: sanctuaryIn 0.38s var(--ease);
+    }
+    @media (min-width: 720px) {
+      .modal-sheet { border-radius: 26px; padding: 28px 30px; }
+    }
+
+    .keys-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    @media (min-width: 600px) {
+      .keys-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .key-card {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toggle-pair {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      background: var(--surface);
+    }
+    .toggle-pair button {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+    .toggle-pair button.active {
+      background: var(--gold);
+      color: #0C0B09;
+      font-weight: 600;
+    }
+    [data-theme="alba"] .toggle-pair button.active { color: #FFFBF3; }
+
+    /* Constellation for Mi Senda */
+    .constellation-box {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast {
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 12.5px;
+      letter-spacing: 0.03em;
+      box-shadow: var(--shadow);
+      animation: sanctuaryIn 0.3s var(--ease);
+    }
+
+    .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .mt-16 { margin-top: 16px; }
+    .mt-20 { margin-top: 20px; }
+    .mb-12 { margin-bottom: 12px; }
+    .hidden { display: none !important; }
+    .muted { color: var(--text-muted); }
+    .small { font-size: 12.5px; }
+    .center { text-align: center; }
+    .divider { height: 1px; background: var(--border); margin: 16px 0; }
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- ==================== TOPBAR ==================== -->
+    <header class="topbar">
+      <button class="brand" type="button" id="brand-home-btn" aria-label="Volver al Umbral">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="16" cy="16" r="12"/>
+          <circle cx="16" cy="16" r="6"/>
+          <circle cx="16" cy="16" r="1.4" fill="currentColor" stroke="none"/>
+        </svg>
+        <span class="brand-title">ORIGEN</span>
+      </button>
+
+      <div class="topbar-actions">
+        <button class="icon-pill" type="button" id="open-keys-btn" aria-label="Abrir las 8 Llaves">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="8" cy="12" r="4"/><path d="M12 12h9m-3 0v3m-3-3v2"/></svg>
+          <span>Llaves</span>
+        </button>
+        <button class="icon-pill" type="button" id="open-senda-btn" aria-label="Abrir Mi Senda y ajustes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3m-3.6-6.4-2.1 2.1M7.7 16.3l-2.1 2.1m0-12.8 2.1 2.1m8.6 8.6 2.1 2.1"/></svg>
+          <span>Senda</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN STAGE ==================== -->
+    <main class="main-stage">
+
+      <!-- 1. VISTA: UMBRAL -->
+      <section class="view active" id="view-umbral">
+        <div class="center-head">
+          <div class="kicker" id="umbral-moment">Santuario</div>
+          <h1 class="display-title" id="umbral-greeting">Bienvenido</h1>
+          <div class="orb-wrap" aria-hidden="true">
+            <div class="orb-ring r1"></div>
+            <div class="orb-ring r2"></div>
+            <div class="orb-core"></div>
+          </div>
+        </div>
+
+        <!-- Step 1: Energy Feeling -->
+        <div class="umbral-step active" id="umbral-step-1">
+          <div class="center-head" style="margin-bottom:20px;">
+            <h2 class="question-text">¿Cómo se siente tu energía ahora?</h2>
+            <p class="subtitle mt-8">No hace falta escribir ni explicar nada. Toca la piedra que mejor resuene.</p>
+          </div>
+          <div class="stone-grid" id="energy-stones"></div>
+        </div>
+
+        <!-- Step 2: Two quick attunement questions -->
+        <div class="umbral-step" id="umbral-step-2">
+          <div class="sanctuary-card stack" style="gap:24px; align-items:center; text-align:center;">
+            <div>
+              <div class="kicker">Sintonía corporal</div>
+              <h2 class="question-text" style="font-size:24px;">¿Tu cuerpo ahora pide descanso, movimiento o silencio?</h2>
+              <div class="chip-row mt-16" id="q-body-chips">
+                <button class="chip" type="button" data-qbody="descanso">Descanso</button>
+                <button class="chip" type="button" data-qbody="movimiento">Movimiento</button>
+                <button class="chip" type="button" data-qbody="silencio">Silencio</button>
+              </div>
+            </div>
+
+            <div class="divider" style="width:100%; margin:0;"></div>
+
+            <div>
+              <div class="kicker" id="ofuscacion-kicker">Filtro de claridad</div>
+              <h2 class="question-text" style="font-size:24px;">Antes de decidir nada: ¿esto parece claridad tranquila o prisa/cansancio?</h2>
+              <div class="chip-row mt-16" id="q-clarity-chips">
+                <button class="chip" type="button" data-qclarity="calma">Calma lúcida</button>
+                <button class="chip" type="button" data-qclarity="duda">Mezcla / Duda</button>
+                <button class="chip" type="button" data-qclarity="niebla">Cansancio o niebla</button>
+              </div>
+            </div>
+
+            <button class="btn-subtle" type="button" id="umbral-back-1">← Volver a elegir energía</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Camino de Ahora -->
+        <div class="umbral-step" id="umbral-step-3">
+          <div class="sanctuary-card">
+            <div class="center-head" style="margin-bottom:10px;">
+              <div class="kicker">Camino de ahora</div>
+              <h2 class="question-text" id="rec-headline">Un espacio para volver a ti</h2>
+            </div>
+
+            <div class="rec-grid">
+              <div class="rec-box">
+                <div>
+                  <div class="kicker">Ritual recomendado</div>
+                  <h3 class="serif" style="font-size:23px;" id="rec-ritual-name">—</h3>
+                  <p class="small muted mt-8" id="rec-ritual-desc"></p>
+                </div>
+                <button class="btn-gold mt-12" type="button" id="rec-open-ritual-btn">Entrar al ritual</button>
+              </div>
+
+              <div class="rec-box">
+                <div>
+                  <div class="kicker">Práctica de apoyo</div>
+                  <h3 class="serif" style="font-size:23px;" id="rec-practice-name">—</h3>
+                  <p class="small muted mt-8" id="rec-practice-desc"></p>
+                </div>
+                <button class="btn-ghost-gold mt-12" type="button" id="rec-open-practice-btn">Abrir apoyo</button>
+              </div>
+
+              <div class="rec-box">
+                <div>
+                  <div class="kicker">Gesto en la materia</div>
+                  <h3 class="serif" style="font-size:21px; line-height:1.3;" id="rec-matter-gesture">—</h3>
+                </div>
+                <span class="small muted">Acción real fuera de la pantalla</span>
+              </div>
+            </div>
+
+            <details class="principle-fold" id="rec-principle-fold">
+              <summary><span>Ver el principio que opera aquí</span><span>+</span></summary>
+              <p class="small" style="color:var(--text); font-weight:500;" id="rec-principle-title"></p>
+              <p class="serif mt-8" style="font-size:20px; color:var(--text-muted); font-style:italic;" id="rec-principle-quote"></p>
+            </details>
+
+            <div class="row mt-20" style="justify-content:center;">
+              <button class="btn-ghost-gold" type="button" id="umbral-silence-btn">60 segundos de silencio</button>
+              <button class="btn-subtle" type="button" id="umbral-reset-btn">Cambiar elección</button>
+            </div>
+            <div class="center mt-12 hidden" id="umbral-silence-box">
+              <div class="serif" style="font-size:38px; color:var(--gold);" id="umbral-silence-count">60</div>
+              <p class="small muted">Respira despacio. Solo estás aquí.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. VISTA: RITUALES -->
+      <section class="view" id="view-rituales">
+        <div class="center-head">
+          <div class="kicker">Altar</div>
+          <h1 class="display-title">Rituales</h1>
+          <p class="subtitle mt-8">Actos simbólicos y somáticos que hablan al subconsciente. Cada uno abre un espacio inmersivo a pantalla completa.</p>
+        </div>
+        <div class="ritual-grid" id="ritual-grid"></div>
+      </section>
+
+      <!-- 3. VISTA: PLANOS -->
+      <section class="view" id="view-planos">
+        <div class="center-head">
+          <div class="kicker">Mandala</div>
+          <h1 class="display-title">Los 7 Planos</h1>
+          <p class="subtitle mt-8">Toca un pétalo para explorar sus preguntas por toque, prácticas vivas y principio correspondiente.</p>
+        </div>
+
+        <div class="mandala-wrap">
+          <svg class="mandala-svg" id="mandala-svg" viewBox="0 0 380 380" role="img" aria-label="Mandala armónico de los 7 planos"></svg>
+        </div>
+
+        <div class="sanctuary-card mt-12" id="plane-detail">
+          <div class="row-between mb-12">
+            <div>
+              <div class="kicker" id="plane-kicker">Plano</div>
+              <h2 class="serif" style="font-size:30px;" id="plane-title">—</h2>
+            </div>
+            <div class="sub-tabs" role="tablist">
+              <button class="sub-tab active" type="button" data-ptab="preguntas">Preguntas</button>
+              <button class="sub-tab" type="button" data-ptab="practicas">Prácticas</button>
+              <button class="sub-tab" type="button" data-ptab="principio">Principio</button>
+            </div>
+          </div>
+          <div id="plane-tab-body"></div>
+        </div>
+      </section>
+
+      <!-- 4. VISTA: SONIDO -->
+      <section class="view" id="view-sonido">
+        <div class="center-head">
+          <div class="kicker">Templo sonoro</div>
+          <h1 class="display-title">Sonido & Respiración</h1>
+          <p class="subtitle mt-8">Síntesis pura en tiempo real desde tu navegador. Cero archivos externos, silencio y armonía.</p>
+        </div>
+
+        <div class="sanctuary-card">
+          <div class="bowl-stage">
+            <button class="bowl-btn" type="button" id="temple-bowl-btn" aria-label="Tocar el cuenco tibetano">
+              <div class="bowl-ripple" id="bowl-ripple-1"></div>
+              <div class="bowl-ripple" id="bowl-ripple-2"></div>
+              <div class="center">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="var(--gold)" stroke-width="1.2">
+                  <circle cx="20" cy="20" r="15"/>
+                  <circle cx="20" cy="20" r="7"/>
+                  <circle cx="20" cy="20" r="1.8" fill="var(--gold)" stroke="none"/>
+                </svg>
+                <div class="kicker" style="margin:8px 0 0; font-size:9.5px;">Tocar cuenco</div>
+              </div>
+            </button>
+            <div class="chip-row" id="bowl-freq-chips">
+              <button class="chip" type="button" data-bfreq="174">Tierra 174 Hz</button>
+              <button class="chip selected" type="button" data-bfreq="216">Origen 216 Hz</button>
+              <button class="chip" type="button" data-bfreq="256">Corazón 256 Hz</button>
+              <button class="chip" type="button" data-bfreq="384">Claro 384 Hz</button>
+              <button class="chip" type="button" data-bfreq="432">Corona 432 Hz</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <div class="row-between mb-12">
+            <div class="kicker" style="margin:0;">Paisajes y frecuencias mezclables</div>
+            <div style="width:140px;">
+              <input type="range" id="sound-master-vol" min="0" max="1" step="0.02" value="0.38" aria-label="Volumen general">
+            </div>
+          </div>
+          <div class="sound-grid" id="sound-tiles"></div>
+          <p class="small muted mt-12">Pensado para acompañar la relajación, la respiración y el enfoque. Usa un volumen cómodo y auriculares para los tonos binaurales.</p>
+
+          <div class="divider"></div>
+          <div class="row-between">
+            <div class="kicker" style="margin:0;">Respirador visual sincronizado</div>
+            <button class="btn-subtle" type="button" id="breath-cue-toggle">Pulso sonoro: Sí</button>
+          </div>
+          <div class="chip-row mt-12" id="breath-mode-chips">
+            <button class="chip selected" type="button" data-bmode="coherencia">Coherencia (5-5)</button>
+            <button class="chip" type="button" data-bmode="calma">Calma (4-7-8)</button>
+            <button class="chip" type="button" data-bmode="equilibrio">Equilibrio (4-4-4-4)</button>
+            <button class="chip" type="button" data-bmode="alterna">Alterna (Nadi 4-4-6-2)</button>
+          </div>
+          <div class="center">
+            <div class="breath-orb" id="temple-breath-orb">
+              <div class="serif" id="temple-breath-num" style="font-size:32px; color:var(--gold); line-height:1;">—</div>
+              <div class="small muted" id="temple-breath-phase" style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase;">Listo</div>
+            </div>
+            <p class="small muted mb-12" id="temple-breath-hint">Pulsa iniciar cuando estés cómoda.</p>
+            <button class="btn-gold" type="button" id="temple-breath-start">Iniciar respiración</button>
+          </div>
+
+          <div class="divider"></div>
+          <div class="kicker">Temporizador de presencia, silencio o baile</div>
+          <div class="chip-row mt-8" id="timer-chips">
+            <button class="chip" type="button" data-tmin="3">3 min</button>
+            <button class="chip selected" type="button" data-tmin="5">5 min</button>
+            <button class="chip" type="button" data-tmin="10">10 min</button>
+            <button class="chip" type="button" data-tmin="15">15 min</button>
+            <button class="chip" type="button" data-tmin="20">20 min</button>
+            <button class="chip" type="button" data-tmin="30">30 min</button>
+          </div>
+          <div class="center mt-16">
+            <div class="serif" id="temple-timer-display" style="font-size:42px; color:var(--text);">05:00</div>
+            <div class="row mt-12" style="justify-content:center;">
+              <button class="btn-gold" type="button" id="temple-timer-start">Iniciar campana</button>
+              <button class="btn-ghost-gold" type="button" id="sound-stop-all">Silenciar todo</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== DOCK NAVIGATION ==================== -->
+    <nav class="dock-nav" aria-label="Navegación principal">
+      <button class="dock-btn active" type="button" data-nav="umbral">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/></svg>
+        <span>Umbral</span>
+      </button>
+      <button class="dock-btn" type="button" data-nav="rituales">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3c2 4 6 6.5 6 11a6 6 0 1 1-12 0c0-4.5 4-7 6-11z"/></svg>
+        <span>Rituales</span>
+      </button>
+      <button class="dock-btn" type="button" data-nav="planos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="6" r="2.2"/><circle cx="17.2" cy="9" r="2.2"/><circle cx="17.2" cy="15" r="2.2"/><circle cx="12" cy="18" r="2.2"/><circle cx="6.8" cy="15" r="2.2"/><circle cx="6.8" cy="9" r="2.2"/></svg>
+        <span>Planos</span>
+      </button>
+      <button class="dock-btn" type="button" data-nav="sonido">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 12a8 8 0 0 0 16 0H4z"/><path d="M12 20v1m-4 0h8"/></svg>
+        <span>Sonido</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== FULLSCREEN RITUAL OVERLAY ==================== -->
+  <div class="ritual-overlay" id="ritual-overlay" role="dialog" aria-modal="true" aria-label="Ritual interactivo">
+    <canvas class="ritual-canvas" id="ritual-canvas"></canvas>
+    <div class="ritual-topbar">
+      <button class="icon-pill" type="button" id="ritual-close-btn">← Salir</button>
+      <div class="row">
+        <button class="icon-pill" type="button" id="ritual-audio-toggle">Ambiente</button>
+        <button class="icon-pill" type="button" id="ritual-voice-toggle">Voz</button>
+      </div>
+    </div>
+    <div class="ritual-body" id="ritual-body"></div>
+  </div>
+
+  <!-- ==================== MODAL: LAS 8 LLAVES ==================== -->
+  <div class="modal-backdrop" id="modal-keys" role="dialog" aria-modal="true" aria-label="Las 8 Llaves">
+    <div class="modal-sheet">
+      <div class="row-between">
+        <div>
+          <div class="kicker">Sabiduría viva</div>
+          <h2 class="serif" style="font-size:32px;">Las 8 Llaves</h2>
+        </div>
+        <button class="icon-pill" type="button" data-close-modal="modal-keys">Cerrar</button>
+      </div>
+      <p class="small muted mt-8">Los siete principios herméticos y la ley de ofuscación, traducidos a preguntas contemplativas y rituales.</p>
+      <div class="keys-grid" id="keys-grid"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: MI SENDA & AJUSTES ==================== -->
+  <div class="modal-backdrop" id="modal-senda" role="dialog" aria-modal="true" aria-label="Mi Senda y ajustes">
+    <div class="modal-sheet">
+      <div class="row-between">
+        <div>
+          <div class="kicker">Constancia silenciosa</div>
+          <h2 class="serif" style="font-size:32px;">Mi Senda</h2>
+        </div>
+        <button class="icon-pill" type="button" data-close-modal="modal-senda">Cerrar</button>
+      </div>
+
+      <div class="constellation-box mt-16">
+        <svg id="senda-constellation" viewBox="0 0 320 110" style="width:100%; max-width:340px; height:auto;"></svg>
+        <div class="small muted mt-8" id="senda-summary">Tu constelación se enciende con cada ritual vivido.</div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div style="font-size:14px; font-weight:500;">Tema visual</div>
+          <div class="small muted">Noche Dorada o Alba Solar</div>
+        </div>
+        <div class="toggle-pair" id="theme-toggle-pair">
+          <button type="button" data-set-theme="noche">Noche</button>
+          <button type="button" data-set-theme="alba">Alba</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div style="font-size:14px; font-weight:500;">Lenguaje</div>
+          <div class="small muted">Universal o Sutil-Hermético</div>
+        </div>
+        <div class="toggle-pair" id="lang-toggle-pair">
+          <button type="button" data-set-lang="universal">Universal</button>
+          <button type="button" data-set-lang="sutil">Sutil</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div style="font-size:14px; font-weight:500;">Audio guía por voz</div>
+          <div class="small muted">Lectura serena en español si está disponible</div>
+        </div>
+        <div class="toggle-pair" id="voice-toggle-pair">
+          <button type="button" data-set-voice="true">Activo</button>
+          <button type="button" data-set-voice="false">Silencio</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div style="font-size:14px; font-weight:500;">Sonidos y cuenco</div>
+          <div class="small muted">Campanas sutiles en rituales y transiciones</div>
+        </div>
+        <div class="toggle-pair" id="sfx-toggle-pair">
+          <button type="button" data-set-sfx="true">Activo</button>
+          <button type="button" data-set-sfx="false">Silencio</button>
+        </div>
+      </div>
+
+      <div class="row-between mt-20">
+        <span class="small muted">100% local · Sin servidor · Sin escritura</span>
+        <button class="btn-subtle" type="button" id="reset-local-btn">Reiniciar mi recorrido local</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       ORIGEN — Application State & Persistence (ZERO text inputs)
+       ========================================================================== */
+    const STORAGE_KEY = 'origen_santuario_v1';
+
+    function defaultState() {
+      return {
+        theme: 'noche',
+        lang: 'universal',
+        voice: false,
+        sfx: true,
+        ritualsCompleted: 0,
+        minutesPresent: 0,
+        planeGlow: { fisico: 0, energetico: 0, entorno: 0, emocional: 0, mental: 0, relacional: 0, esencial: 0 },
+        history: []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const p = JSON.parse(raw);
+        return { ...defaultState(), ...p, planeGlow: { ...defaultState().planeGlow, ...(p.planeGlow || {}) } };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    const t = (uni, sutil) => state.lang === 'sutil' ? sutil : uni;
+
+    function vibrate(ms = 14) {
+      try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const wrap = document.getElementById('toast-wrap');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.35s ease';
+        setTimeout(() => el.remove(), 360);
+      }, 2800);
+    }
+
+    function speakText(text) {
+      if (!state.voice || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'es-ES';
+        u.rate = 0.88;
+        u.pitch = 0.96;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+    function stopSpeech() {
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+    }
+
+    /* ==========================================================================
+       DATA: Keys, Energy States, Rituals, Planes, Soundscapes
+       ========================================================================== */
+    const KEYS_DATA = [
+      { id: 'mentalismo', name: 'Mentalismo', sutil: 'El Todo es mente', ritual: 'semilla', essence: 'El estado desde el que miras moldea la experiencia que habitas.', daily: 'Antes de actuar, observa la intención silenciosa que sostiene tu gesto.', q: '¿Qué semilla mental estás regando hoy?', glyph: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/>' },
+      { id: 'correspondencia', name: 'Correspondencia', sutil: 'Como es arriba, es abajo', ritual: 'hogar', essence: 'Lo visible en tu espacio refleja y retroalimenta tu mundo interior.', daily: 'Ordenar un rincón con calma envía una señal inmediata de paz a la mente.', q: '¿Qué te está mostrando tu entorno sobre tu ritmo?', glyph: '<path d="M12 4l6 8H6l6-8zm0 16l6-8H6l6 8z"/>' },
+      { id: 'vibracion', name: 'Vibración', sutil: 'Nada reposa, todo vibra', ritual: 'sol', essence: 'Todo lo que escuchas, comes, miras y sientes modula tu tono vital.', daily: 'Elige entradas que te dejen más luminosa y despejada después.', q: '¿Qué te eleva sin exigirte esfuerzo?', glyph: '<path d="M3 12c2.5-5 4.5-5 6 0s3.5 5 6 0 3.5-5 6 0"/>' },
+      { id: 'polaridad', name: 'Polaridad', sutil: 'Los opuestos son grados', ritual: 'sol', essence: 'La sombra y la luz viven en la misma escala y pueden moverse paso a paso.', daily: 'No pelees contra el malestar; muévelo un grado hacia la calma.', q: '¿Cuál es el grado más amable accesible ahora?', glyph: '<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16 4 4 0 0 1 0-8 4 4 0 0 0 0-8z"/>' },
+      { id: 'ritmo', name: 'Ritmo', sutil: 'Todo fluye en ciclos', ritual: 'noche', essence: 'Alternar impulso y quietud mantiene limpia tu fuerza vital.', daily: 'Honrar la marea baja evita romperte en la siguiente ola.', q: '¿En qué estación interna te encuentras hoy?', glyph: '<path d="M4 15c3-6 5-6 8 0s5 6 8 0"/>' },
+      { id: 'causa', name: 'Causa y Efecto', sutil: 'Toda causa tiene su efecto', ritual: 'semilla', essence: 'Los pequeños actos sostenidos transforman la realidad con más poder que los impulsos.', daily: 'Cuida hoy una causa sencilla en vez de perseguir un resultado lejano.', q: '¿Qué gesto de hoy te agradecerá tu versión futura?', glyph: '<circle cx="9" cy="12" r="4"/><circle cx="15" cy="12" r="4"/>' },
+      { id: 'genero', name: 'Género', sutil: 'Activo y receptivo', ritual: 'agua', essence: 'Toda creación sana une estructura decidida y escucha receptiva.', daily: 'Equilibra el hacer con el permitir, y la firmeza con la ternura.', q: '¿Hoy necesitas más acción o más escucha?', glyph: '<path d="M12 4v16M6 10l6-6 6 6M6 14l6 6 6-6"/>' },
+      { id: 'ofuscacion', name: 'Ley de Ofuscación', sutil: 'El Velo · Libre albedrío', ritual: 'fuego', essence: 'La niebla emocional y el respeto al ritmo ajeno protegen la libertad de cada ser.', daily: 'Pausa antes de juzgar y ofrece luz sin empujar a nadie.', q: '¿Esto es intuición serena o cansancio pidiendo pausa?', glyph: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16" stroke-dasharray="2 2"/>' }
+    ];
+
+    const ENERGY_STONES = [
+      { id: 'saturada', title: 'Saturada', sub: 'Mucho ruido', ritual: 'fuego', practice: 'Respiración 4-7-8', pDesc: 'Baja revoluciones antes de pensar.', gesture: 'Bebe un vaso de agua templada junto a una ventana abierta.', key: 'ofuscacion' },
+      { id: 'cansada', title: 'Cansada', sub: 'Sin reservas', ritual: 'noche', practice: 'Silencio cálido', pDesc: 'Descanso sonoro sin exigencia.', gesture: 'Recuéstate cinco minutos con los pies en alto y sin pantalla.', key: 'ritmo' },
+      { id: 'confusa', title: 'Confusa', sub: 'Con niebla', ritual: 'semilla', practice: 'Filtro de claridad', pDesc: 'Distingue intuición de cansancio.', gesture: 'Despeja una sola superficie pequeña durante tres minutos.', key: 'ofuscacion' },
+      { id: 'pesada', title: 'Pesada', sub: 'Con dolor', ritual: 'agua', practice: 'Acogida somática', pDesc: 'Mano al corazón y presencia suave.', gesture: 'Lleva ambas manos al pecho y exhala tres veces muy lento.', key: 'polaridad' },
+      { id: 'inquieta', title: 'Inquieta', sub: 'Alerta', ritual: 'mala', practice: 'Coherencia 5-5', pDesc: 'Ritmo parejo que aquieta el cuerpo.', gesture: 'Sal cinco minutos sin auriculares y mira el horizonte.', key: 'vibracion' },
+      { id: 'clara', title: 'Clara', sub: 'Presente', ritual: 'sol', practice: 'Virtud viva', pDesc: 'Ancla tu lucidez en un gesto real.', gesture: 'Haz una pequeña acción de belleza o orden para honrar este estado.', key: 'correspondencia' }
+    ];
+
+    const RITUALS_DATA = [
+      { id: 'fuego', name: 'Soltar al Fuego', meta: '3 min · Emocional', plane: 'emocional', sutil: 'Transmutación · Ofuscación', desc: 'Elige una carga y disuélvela simbólicamente manteniendo el toque sobre la llama dorada.', glyph: '<path d="M12 3c2.2 4 6 6.2 6 10.5a6 6 0 1 1-12 0C6 9.2 9.8 7 12 3z"/>' },
+      { id: 'agua', name: 'Agua y Espejo', meta: '4 min · Vínculos', plane: 'relacional', sutil: 'Perdón · Género', desc: 'Toca un estanque nocturno que expande ondas de luz y agua para ablandar heridas.', glyph: '<path d="M12 4s6 6.2 6 10.5a6 6 0 1 1-12 0C6 10.2 12 4 12 4z"/>' },
+      { id: 'sol', name: 'Encarnar el Sol', meta: '3 min · Energía', plane: 'energetico', sutil: 'Polaridad · Vibración', desc: 'Despierta el cuerpo paso a paso mientras el espacio se llena gradualmente de oro solar.', glyph: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>' },
+      { id: 'hogar', name: 'Umbral del Hogar', meta: '3–5 min · Entorno', plane: 'entorno', sutil: 'Correspondencia · Materia', desc: 'Un temporizador sagrado para ordenar una zona física real y reflejar paz afuera.', glyph: '<path d="M4 11l8-7 8 7v9H4v-9z"/>' },
+      { id: 'noche', name: 'Cierre de Noche', meta: '4 min · Ritmo', plane: 'fisico', sutil: 'Ritmo · Gratitud', desc: 'Apaga las brasas del día, agradece tres regalos sencillos y desciende al descanso.', glyph: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>' },
+      { id: 'semilla', name: 'Semilla de Intención', meta: '2 min · Mente', plane: 'mental', sutil: 'Mentalismo · Causa y Efecto', desc: 'Mantén pulsado para plantar una frecuencia y ver florecer la Semilla de la Vida.', glyph: '<circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="8.5" r="3.5"/><circle cx="12" cy="15.5" r="3.5"/>' },
+      { id: 'mala', name: 'Mala de Presencia', meta: '2–10 min · Esencia', plane: 'esencial', sutil: 'Mantra · Japa', desc: '27, 54 o 108 cuentas en órbita. Toca cualquier punto para avanzar en silencio.', glyph: '<circle cx="12" cy="12" r="8" stroke-dasharray="1.5 3.2"/>' }
+    ];
+
+    const PLANES_DATA = [
+      {
+        id: 'fisico', name: 'Físico', sutil: 'Annamaya · Materia', color: '#C88972', key: 'correspondencia', ritual: 'noche',
+        questions: [
+          { q: '¿Cómo notas tu energía corporal hoy?', opts: ['Liviana y viva', 'Algo tensa o pesada', 'Pidiendo descanso'], reply: { 0: 'Aprovecha esa vitalidad con movimiento consciente y luz natural.', 1: 'Unos minutos de movilidad o baile libre ayudarán a soltar la rigidez.', 2: 'Escucha al cuerpo sin culpa: agua templada y reposo breve.' } },
+          { q: '¿Cómo te ha sentado tu alimento hoy?', opts: ['Ligero y nutritivo', 'Pesado o acelerado', 'He comido poco o tarde'], reply: { 0: 'La ligereza física despeja también el filtro mental.', 1: 'Una infusión tibia y una pausa suave devuelven claridad.', 2: 'Nutre tu cuerpo con calma; la presencia necesita base.' } },
+          { q: '¿Qué pide tu cuerpo ahora mismo?', opts: ['Fuerza y ritmo', 'Estirar o bailar', 'Quieto y abrigado'], reply: { 0: 'Un reto breve de fuerza te dará tierra y firmeza.', 1: 'Pon una canción cálida y mueve hombros y caderas.', 2: 'Una manta y respirar hondo también son práctica.' } }
+        ],
+        practices: [
+          { title: 'Alimentación consciente y pausa digestiva', desc: 'Comida simple, vegetal o ligera según tu cuerpo. Si pruebas pausas suaves, escucha siempre tus necesidades personales.', time: 0 },
+          { title: 'Fuerza consciente', desc: 'Sentadillas, empujes y postura firme al ritmo de tu respiración.', time: 10 },
+          { title: 'Aeróbico suave', desc: 'Caminar con presencia sin mirar el móvil, sintiendo los pasos.', time: 15 },
+          { title: 'Baile libre somático', desc: 'Pon música que te mueva y deja que el cuerpo descargue sin espejo.', time: 5 },
+          { title: 'Sol y descanso', desc: 'Diez minutos de luz natural directa o quietud abrigada.', time: 10 }
+        ]
+      },
+      {
+        id: 'energetico', name: 'Energético', sutil: 'Pranamaya · Prana', color: '#D9B573', key: 'vibracion', ritual: 'sol',
+        questions: [
+          { q: '¿Cómo percibes tu respiración ahora?', opts: ['Amplia y tranquila', 'Alta o entrecortada', 'Rápida'], reply: { 0: 'Tu sistema está en base estable. Disfruta este ritmo.', 1: 'Tres exhalaciones largas bajan de golpe el estado de alerta.', 2: 'Prueba Coherencia 5-5 o Calma 4-7-8 en la vista Sonido.' } },
+          { q: '¿Qué efecto te dejó el último rato con pantallas?', opts: ['Inspira y suma', 'Neutral', 'Me saturó'], reply: { 0: 'Mantén ese filtro cuidadoso sobre lo que consumes.', 1: 'Unos minutos mirando lejos descansan la vista y la mente.', 2: 'Pon el móvil boca abajo y escucha un cuenco o ruido cálido.' } },
+          { q: '¿Tu vitalidad ahora necesita...?', opts: ['Despertar suavemente', 'Sostenerse', 'Bajar revoluciones'], reply: { 0: 'El ritual Encarnar el Sol te acompañará sin forzar.', 1: 'Alterna bloques breves de foco con pausas sin estímulo.', 2: 'Nadi Shodhana o Lluvia en la ventana te traerán calma.' } }
+        ],
+        practices: [
+          { title: 'Coherencia 5-5', desc: 'Inhala 5 s y exhala 5 s para armonizar corazón y respiración.', go: 'sonido' },
+          { title: 'Calma 4-7-8', desc: 'Ideal para soltar saturación antes de dormir.', go: 'sonido' },
+          { title: 'Cuadrada 4-4-4-4', desc: 'Estabilidad mental en momentos de dispersión.', go: 'sonido' },
+          { title: 'Nadi Shodhana (alterna)', desc: 'Fosa izquierda y derecha alternadas para equilibrar polos.', go: 'sonido' },
+          { title: 'Cuenco y vibración', desc: 'Toca el cuenco tibetano interactivo y sigue la caída del sonido.', go: 'sonido' }
+        ]
+      },
+      {
+        id: 'entorno', name: 'Entorno', sutil: 'Correspondencia · Espacio', color: '#84A08A', key: 'correspondencia', ritual: 'hogar',
+        questions: [
+          { q: '¿Cómo sientes el espacio físico que miras ahora?', opts: ['Despejado y sereno', 'Algo cargado', 'Con ruido visual'], reply: { 0: 'Tu entorno ya te está sosteniendo con suavidad.', 1: 'Elegir una sola mesa para despejar aligera la cabeza.', 2: 'Cinco minutos de orden real cambian el tono de todo el día.' } },
+          { q: 'Las últimas músicas o vídeos que elegiste te dejaron...', opts: ['Más clara y viva', 'Igual', 'Más pesada o agitada'], reply: { 0: 'Sigue cuidando las semillas que entran por tus sentidos.', 1: 'Busca hoy algo con calma, raíz o silencio.', 2: 'Conviene limpiar esa entrada unas horas para descansar.' } },
+          { q: '¿Qué rincón te daría más paz cuidar hoy?', opts: ['Mesa o escritorio', 'Dormitorio', 'Pantalla y avisos'], reply: { 0: 'Un escritorio limpio despeja la atención.', 1: 'Prepara tu espacio de descanso con luz cálida.', 2: 'Silencia notificaciones innecesarias durante dos horas.' } }
+        ],
+        practices: [
+          { title: 'Orden de 5 minutos', desc: 'Un temporizador breve para despejar una sola superficie real.', goRitual: 'hogar' },
+          { title: 'Higiene digital', desc: 'Cierra pestañas, silencia alertas y baja el brillo.', time: 5 },
+          { title: 'Brújula de semillas consumidas', desc: 'Antes de elegir música, cine, lugar o plan, pregúntate si te deja más despejada o más pesada.', time: 0 }
+        ]
+      },
+      {
+        id: 'emocional', name: 'Emocional', sutil: 'Manomaya · Polaridad', color: '#C88972', key: 'polaridad', ritual: 'fuego',
+        questions: [
+          { q: 'Si pones la mano en el pecho, notas...', opts: ['Espacio y calor', 'Nudo o presión', 'Vacío tranquilo'], reply: { 0: 'Agradece esa calma; no hace falta buscar nada más.', 1: 'No luches contra el nudo. Respíralo y déjalo ablandarse.', 2: 'El vacío también es tierra descansada antes de brotar.' } },
+          { q: '¿Hay algo pendiente que pide perdón o paz?', opts: ['Conmigo misma', 'Con alguien más', 'Con una etapa'], reply: { 0: 'El agua espejo ayuda a soltar la autoexigencia dura.', 1: 'Perdonar es soltar el veneno, no abrir puertas que dañan.', 2: 'Honrar lo aprendido te libera para lo nuevo.' } },
+          { q: '¿Qué gesto te cuidaría mejor ahora?', opts: ['Soltar al fuego', 'Llorar o suspirar', 'Cantar bajito'], reply: { 0: 'Abre el ritual Soltar al Fuego y mantén el toque.', 1: 'Permite la descarga; es limpieza natural del cuerpo.', 2: 'Un murmullo vocal suave (mmm) vibra y calma el nervio vago.' } }
+        ],
+        practices: [
+          { title: 'Acogida somática (3 pasos)', desc: '1) Ubica la sensación. 2) Ponle calor con tu mano. 3) Exhala despacio sin cambiarla.', time: 3 },
+          { title: 'Perdón en 3 gestos', desc: 'Abre Agua y Espejo para expandir ondas de paz sin forzar.', goRitual: 'agua' },
+          { title: 'Vibración vocal / canto suave', desc: 'Inhala hondo y suelta un “mmm” o vocal larga sintiendo vibrar el pecho.', time: 3 },
+          { title: 'Soltar en el aire sin pantalla', desc: 'Imagina la carga saliendo al exhalar por las palmas abiertas.', goRitual: 'fuego' }
+        ]
+      },
+      {
+        id: 'mental', name: 'Mental', sutil: 'Mentalismo · Velo', color: '#839CB0', key: 'ofuscacion', ritual: 'semilla',
+        questions: [
+          { q: 'El pensamiento principal de hoy es...', opts: ['Un hecho observable', 'Una suposición', 'Un bucle del pasado'], reply: { 0: 'Con hechos claros puedes decidir con sencillez.', 1: 'Pausa antes de actuar sobre una historia no confirmada.', 2: 'Vuelve al cuerpo: el pasado ya no pide solución aquí.' } },
+          { q: '¿Qué sensación acompaña a esa idea?', opts: ['Expansión calma', 'Prisa o presión', 'Duda y peso'], reply: { 0: 'Suele ser señal de claridad serena.', 1: 'La prisa artificial casi siempre es ruido, no intuición.', 2: 'Espera 24 horas y descansa antes de mover ficha.' } },
+          { q: '¿Quién está notando este pensamiento?', opts: ['Una presencia quieta', 'Mi mente cansada', 'Aún no lo sé'], reply: { 0: 'Permanece unos segundos en esa quietud observadora.', 1: 'Dale descanso a la mente analítica.', 2: 'La propia pregunta ya abre un pequeño espacio de libertad.' } }
+        ],
+        practices: [
+          { title: 'Filtro de Claridad vs. Ofuscación', desc: 'Flujo interactivo de 4 toques para saber si es intuición serena o niebla.', custom: 'clarityFilter' },
+          { title: 'Silencio atencional guiado', desc: 'Cinco minutos dejando pasar pensamientos como nubes.', go: 'sonido' },
+          { title: 'Autoindagación breve', desc: 'Quédate con la pregunta: «¿Quién está notando este pensamiento?»', time: 2 }
+        ]
+      },
+      {
+        id: 'relacional', name: 'Relacional', sutil: 'Género · Vínculos', color: '#B89B7C', key: 'genero', ritual: 'agua',
+        questions: [
+          { q: 'En tus vínculos cercanos hoy predomina...', opts: ['Calma y reciprocidad', 'Demanda o tensión', 'Ganas de espacio'], reply: { 0: 'Cuida y agradece esos lazos seguros.', 1: 'Los límites amorosos protegen tu paz sin debate.', 2: 'Tomar distancia temporal sana devuelve claridad.' } },
+          { q: 'Cuando alguien insiste o cruza un límite...', opts: ['Sostengo mi no en paz', 'Me cuesta soltar', 'Me siento drenada'], reply: { 0: 'Tu coherencia enseña cómo quieres ser tratada.', 1: 'No le debes explicaciones infinitas a quien no escucha.', 2: 'Silencio y calma recuperan tu centro más rápido que discutir.' } },
+          { q: '¿Qué prefieres nutrir esta semana?', opts: ['Vínculos tranquilos', 'Mi soledad fértil', 'Un gesto de amor simple'], reply: { 0: 'Comparte tiempo sin prisas con quien te suma paz.', 1: 'La soledad elegida ordena el corazón.', 2: 'Un gesto sincero transforma el ambiente.' } }
+        ],
+        practices: [
+          { title: 'Filtro de reciprocidad y límites', desc: 'Chequeo rápido: ¿me deja tranquila?, ¿respeta mi no?, ¿es mutuo?', custom: 'boundaryFilter' },
+          { title: 'Cultivo de vínculos seguros', desc: 'Dedica un gesto cálido a alguien que ya te aporta paz real.', time: 0 },
+          { title: 'Actos pequeños de amor y servicio', desc: 'Un detalle sencillo y desinteresado eleva el tono del día.', time: 0 }
+        ]
+      },
+      {
+        id: 'esencial', name: 'Esencial', sutil: 'Anandamaya · Causa', color: '#D9B573', key: 'causa', ritual: 'mala',
+        questions: [
+          { q: '¿Qué te hace sentir más entera y verdadera?', opts: ['Silencio y naturaleza', 'Crear y dar orden', 'Amar y acompañar'], reply: { 0: 'Tu raíz se recarga en la sencillez orgánica.', 1: 'Tu mente lúcida es un puente para ordenar lo complejo.', 2: 'Tu presencia cálida sostiene sin perder tu eje.' } },
+          { q: 'Si hoy no tuvieras que demostrar nada...', opts: ['Descansaría hondo', 'Me movería con música', 'Serviría a algo bello'], reply: { 0: 'Date permiso de bajar la guardia hoy.', 1: 'El cuerpo recuerda su alegría en el ritmo.', 2: 'Camina hacia lo que te devuelve vida.' } },
+          { q: '¿Qué virtud quiere guiarte hoy?', opts: ['Amor y compasión', 'Integridad y verdad', 'Ecuanimidad'], reply: { 0: 'Elige una en la práctica de Virtudes Vivas.', 1: 'Un pequeño acto honesto vale por mil discursos.', 2: 'La calma interior es tu mayor fortaleza.' } }
+        ],
+        practices: [
+          { title: 'Virtudes vivas (8 cualidades)', desc: 'Elige una virtud para recibir su pregunta guía y gesto mínimo del día.', custom: 'virtues' },
+          { title: 'Mala y mantras', desc: '27, 54 o 108 cuentas con pulso táctil y cuenco.', goRitual: 'mala' },
+          { title: 'Hipnosis / sugestión serena guiada', desc: 'Relajación progresiva breve por tarjetas con voz opcional.', custom: 'hypnosis' },
+          { title: 'Conexión con la naturaleza', desc: 'Diez minutos de aire, sol, plantas o animales sin teléfono.', time: 10 }
+        ]
+      }
+    ];
+
+    const VIRTUES_DATA = [
+      { name: 'Amor', q: '¿Cómo se ve el amor respetuoso contigo hoy?', g: 'Cuida tu ritmo con la misma ternura que das a otros.' },
+      { name: 'Compasión', q: '¿Qué parte cansada de ti merece comprensión?', g: 'Suelta una exigencia innecesaria esta tarde.' },
+      { name: 'Perdón', q: '¿Qué peso viejo puedes dejar de cargar?', g: 'Exhala profundo y desea paz sin esperar nada.' },
+      { name: 'Ecuanimidad', q: '¿Puedes observar la ola sin convertirte en ella?', g: 'Pausa 5 segundos antes de responder a un mensaje tenso.' },
+      { name: 'Integridad', q: '¿Qué verdad sencilla pide coherencia hoy?', g: 'Cumple una pequeña promesa hecha a ti misma.' },
+      { name: 'Valentía serena', q: '¿Qué límite o paso claro pide tu voz?', g: 'Sostén tu postura con calma y sin debate.' },
+      { name: 'Gratitud', q: '¿Qué detalle cotidiano ya te está sosteniendo?', g: 'Agradece en silencio el aire, la luz o tu descanso.' },
+      { name: 'Humildad', q: '¿Qué puedes soltar de tener toda la razón?', g: 'Escucha hoy con apertura sin preparar respuesta.' }
+    ];
+
+    /* ==========================================================================
+       WEB AUDIO API ENGINE (100% Real-Time, 0 External Files, Smooth Ramps)
+       ========================================================================== */
+    let audioCtx = null;
+    let masterGain = null;
+    let selectedBowlFreq = 216;
+    const activeLayers = {};
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        audioCtx = new AC();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.38;
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playBowl(freq = selectedBowlFreq, duration = 7.5, gainScale = 1) {
+      if (!state.sfx && gainScale === 1) return;
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const ratios = [1, 2.756, 5.404, 8.93];
+      const peaks = [0.24, 0.11, 0.045, 0.02];
+      ratios.forEach((r, i) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq * r, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(peaks[i] * gainScale, now + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + duration / (1 + i * 0.45));
+        osc.connect(g);
+        g.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + duration + 0.2);
+      });
+    }
+
+    function playWaterPing() {
+      if (!state.sfx) return;
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const base = [396, 432, 480, 528][Math.floor(Math.random() * 4)];
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(base, now);
+      osc.frequency.exponentialRampToValueAtTime(base * 1.02, now + 0.18);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.exponentialRampToValueAtTime(0.14, now + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+      osc.connect(g); g.connect(masterGain);
+      osc.start(now); osc.stop(now + 1.9);
+    }
+
+    function playWoodTap() {
+      if (!state.sfx) return;
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(340, now);
+      osc.frequency.exponentialRampToValueAtTime(140, now + 0.08);
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.exponentialRampToValueAtTime(0.12, now + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+      osc.connect(g); g.connect(masterGain);
+      osc.start(now); osc.stop(now + 0.16);
+    }
+
+    function createNoiseBuffer(ctx, brown = true) {
+      const len = ctx.sampleRate * 2;
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      let last = 0;
+      for (let i = 0; i < len; i++) {
+        const white = Math.random() * 2 - 1;
+        if (brown) {
+          data[i] = (last + 0.02 * white) / 1.02;
+          last = data[i];
+          data[i] *= 3.2;
+        } else {
+          data[i] = white * 0.45;
+        }
+      }
+      return buf;
+    }
+
+    const SOUND_LAYERS = [
+      { id: 'calido', name: 'Silencio cálido', sub: 'Ruido marrón suave' },
+      { id: 'lluvia', name: 'Lluvia en ventana', sub: 'Brisa filtrada' },
+      { id: 'pad432', name: 'Pad 432 Hz', sub: 'Armónico etéreo' },
+      { id: 'corazon528', name: 'Corazón 528 Hz', sub: 'Tono muy tenue' },
+      { id: 'theta', name: 'Theta 6 Hz', sub: 'Binaural · Auriculares' },
+      { id: 'alfa', name: 'Alfa 10 Hz', sub: 'Binaural · Auriculares' }
+    ];
+
+    function toggleSoundLayer(id) {
+      if (activeLayers[id]) {
+        stopSoundLayer(id);
+        return false;
+      }
+      const ctx = ensureAudio();
+      if (!ctx) return false;
+      const now = ctx.currentTime;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, now);
+      g.connect(masterGain);
+      const nodes = [];
+
+      if (id === 'calido' || id === 'lluvia') {
+        const src = ctx.createBufferSource();
+        src.buffer = createNoiseBuffer(ctx, id === 'calido');
+        src.loop = true;
+        const flt = ctx.createBiquadFilter();
+        flt.type = 'lowpass';
+        flt.frequency.value = id === 'calido' ? 380 : 1250;
+        src.connect(flt); flt.connect(g);
+        src.start();
+        nodes.push(src);
+        g.gain.exponentialRampToValueAtTime(id === 'calido' ? 0.3 : 0.16, now + 1.2);
+      } else if (id === 'pad432' || id === 'corazon528') {
+        const f = id === 'pad432' ? 216 : 528;
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        osc1.type = 'sine'; osc2.type = 'sine';
+        osc1.frequency.value = f;
+        osc2.frequency.value = id === 'pad432' ? 432 : 264;
+        osc1.connect(g); osc2.connect(g);
+        osc1.start(); osc2.start();
+        nodes.push(osc1, osc2);
+        g.gain.exponentialRampToValueAtTime(id === 'pad432' ? 0.08 : 0.045, now + 1.5);
+      } else if (id === 'theta' || id === 'alfa') {
+        const base = id === 'theta' ? 180 : 210;
+        const beat = id === 'theta' ? 6 : 10;
+        const oscL = ctx.createOscillator();
+        const oscR = ctx.createOscillator();
+        const panL = ctx.createStereoPanner();
+        const panR = ctx.createStereoPanner();
+        oscL.frequency.value = base; oscR.frequency.value = base + beat;
+        panL.pan.value = -1; panR.pan.value = 1;
+        oscL.connect(panL); panL.connect(g);
+        oscR.connect(panR); panR.connect(g);
+        oscL.start(); oscR.start();
+        nodes.push(oscL, oscR);
+        g.gain.exponentialRampToValueAtTime(0.09, now + 1.4);
+      }
+
+      activeLayers[id] = { g, nodes };
+      return true;
+    }
+
+    function stopSoundLayer(id) {
+      const l = activeLayers[id];
+      if (!l) return;
+      try {
+        const now = audioCtx.currentTime;
+        l.g.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+        setTimeout(() => l.nodes.forEach(n => { try { n.stop(); } catch (e) {} }), 500);
+      } catch (e) {}
+      delete activeLayers[id];
+    }
+
+    function stopAllSoundLayers() {
+      Object.keys(activeLayers).forEach(stopSoundLayer);
+      document.querySelectorAll('.sound-tile').forEach(el => el.classList.remove('active'));
+    }
+
+    /* ==========================================================================
+       LIVING SACRED GEOMETRY BACKDROP CANVAS
+       ========================================================================== */
+    const bgCanvas = document.getElementById('bg-canvas');
+    const bgCtx = bgCanvas.getContext('2d');
+    let bgW = 0, bgH = 0, bgParticles = [], bgPulse = 0;
+
+    function resizeBg() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      bgW = window.innerWidth; bgH = window.innerHeight;
+      bgCanvas.width = bgW * dpr; bgCanvas.height = bgH * dpr;
+      bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      bgParticles = Array.from({ length: 28 }, () => ({
+        x: Math.random() * bgW,
+        y: Math.random() * bgH,
+        r: Math.random() * 1.6 + 0.6,
+        vx: (Math.random() - 0.5) * 0.14,
+        vy: -Math.random() * 0.18 - 0.04,
+        a: Math.random() * 0.35 + 0.1
+      }));
+    }
+    window.addEventListener('resize', resizeBg);
+    window.addEventListener('pointerdown', () => { bgPulse = 1; });
+    resizeBg();
+
+    let bgStart = performance.now();
+    function drawBg(now) {
+      const tSec = (now - bgStart) / 1000;
+      bgPulse *= 0.96;
+      bgCtx.clearRect(0, 0, bgW, bgH);
+      const isDark = state.theme === 'noche';
+      const strokeRGB = isDark ? '217, 181, 115' : '154, 110, 46';
+      const cx = bgW / 2, cy = bgH * 0.44;
+      const baseR = Math.min(bgW, bgH) * 0.24 * (1 + Math.sin(tSec * 0.45) * 0.03 + bgPulse * 0.035);
+
+      bgCtx.save();
+      bgCtx.translate(cx, cy);
+      bgCtx.rotate(tSec * 0.015);
+      bgCtx.strokeStyle = `rgba(${strokeRGB}, ${isDark ? 0.075 : 0.085})`;
+      bgCtx.lineWidth = 0.8;
+
+      // Concentric harmonic rings
+      [0.65, 1, 1.45, 1.9].forEach(m => {
+        bgCtx.beginPath();
+        bgCtx.arc(0, 0, baseR * m, 0, Math.PI * 2);
+        bgCtx.stroke();
+      });
+
+      // Delicate Seed of Life
+      for (let i = 0; i < 6; i++) {
+        const a = (Math.PI * 2 * i) / 6;
+        bgCtx.beginPath();
+        bgCtx.arc(Math.cos(a) * baseR * 0.5, Math.sin(a) * baseR * 0.5, baseR * 0.5, 0, Math.PI * 2);
+        bgCtx.stroke();
+      }
+      bgCtx.restore();
+
+      // Floating warm particles
+      bgParticles.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.y < -10) { p.y = bgH + 10; p.x = Math.random() * bgW; }
+        if (p.x < -10) p.x = bgW + 10;
+        if (p.x > bgW + 10) p.x = -10;
+        bgCtx.fillStyle = `rgba(${strokeRGB}, ${p.a * (isDark ? 0.8 : 0.6)})`;
+        bgCtx.beginPath();
+        bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        bgCtx.fill();
+      });
+
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        requestAnimationFrame(drawBg);
+      }
+    }
+    requestAnimationFrame(drawBg);
+
+    /* ==========================================================================
+       THEME, SETTINGS & NAVIGATION
+       ========================================================================== */
+    function applyThemeAndPrefs() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('meta-theme-color').setAttribute('content', state.theme === 'noche' ? '#0C0B09' : '#F6F0E6');
+      document.querySelectorAll('#theme-toggle-pair button').forEach(b => b.classList.toggle('active', b.dataset.setTheme === state.theme));
+      document.querySelectorAll('#lang-toggle-pair button').forEach(b => b.classList.toggle('active', b.dataset.setLang === state.lang));
+      document.querySelectorAll('#voice-toggle-pair button').forEach(b => b.classList.toggle('active', String(state.voice) === b.dataset.setVoice));
+      document.querySelectorAll('#sfx-toggle-pair button').forEach(b => b.classList.toggle('active', String(state.sfx) === b.dataset.setSfx));
+      renderRitualGrid();
+      renderMandala();
+      renderPlaneDetail();
+      renderKeys();
+      updateUmbralSutilText();
+    }
+
+    function navigate(viewId) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById('view-' + viewId);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.dock-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === viewId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.dock-btn').forEach(b => b.addEventListener('click', () => { vibrate(10); navigate(b.dataset.nav); }));
+    document.getElementById('brand-home-btn').addEventListener('click', () => navigate('umbral'));
+
+    // Modals
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+      if (id === 'modal-senda') renderSendaConstellation();
+    }
+    document.getElementById('open-keys-btn').addEventListener('click', () => openModal('modal-keys'));
+    document.getElementById('open-senda-btn').addEventListener('click', () => openModal('modal-senda'));
+    document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.closeModal).classList.remove('open')));
+    document.querySelectorAll('.modal-backdrop').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); }));
+
+    document.querySelectorAll('#theme-toggle-pair button').forEach(b => b.onclick = () => { state.theme = b.dataset.setTheme; saveState(); applyThemeAndPrefs(); });
+    document.querySelectorAll('#lang-toggle-pair button').forEach(b => b.onclick = () => { state.lang = b.dataset.setLang; saveState(); applyThemeAndPrefs(); });
+    document.querySelectorAll('#voice-toggle-pair button').forEach(b => b.onclick = () => { state.voice = b.dataset.setVoice === 'true'; saveState(); applyThemeAndPrefs(); });
+    document.querySelectorAll('#sfx-toggle-pair button').forEach(b => b.onclick = () => { state.sfx = b.dataset.setSfx === 'true'; saveState(); applyThemeAndPrefs(); });
+
+    let resetArmed = false;
+    document.getElementById('reset-local-btn').addEventListener('click', e => {
+      if (!resetArmed) {
+        resetArmed = true;
+        e.target.textContent = 'Pulsa de nuevo para confirmar';
+        setTimeout(() => { resetArmed = false; e.target.textContent = 'Reiniciar mi recorrido local'; }, 4000);
+        return;
+      }
+      localStorage.removeItem(STORAGE_KEY);
+      state = defaultState();
+      resetArmed = false;
+      e.target.textContent = 'Reiniciar mi recorrido local';
+      applyThemeAndPrefs();
+      renderSendaConstellation();
+      showToast('Recorrido local reiniciado.');
+    });
+
+    /* ==========================================================================
+       1. UMBRAL LOGIC
+       ========================================================================== */
+    let umbralChoice = { energy: null, body: null, clarity: null };
+    let silenceTimer = null;
+
+    function updateUmbralSutilText() {
+      const hr = new Date().getHours();
+      let g = 'Bienvenido', m = 'Santuario';
+      if (hr >= 5 && hr < 12) { g = 'Alba serena'; m = 'Mañana'; }
+      else if (hr >= 12 && hr < 18) { g = 'Mediodía presente'; m = 'Mediodía'; }
+      else if (hr >= 18 && hr < 21) { g = 'Atardecer en calma'; m = 'Atardecer'; }
+      else { g = 'Noche dorada'; m = 'Noche'; }
+      document.getElementById('umbral-greeting').textContent = g;
+      document.getElementById('umbral-moment').textContent = t(m, `${m} · Umbral`);
+      document.getElementById('ofuscacion-kicker').textContent = t('Filtro de claridad', 'Filtro de claridad · Velo de Ofuscación');
+    }
+
+    function showUmbralStep(n) {
+      document.querySelectorAll('.umbral-step').forEach(s => s.classList.remove('active'));
+      document.getElementById('umbral-step-' + n).classList.add('active');
+    }
+
+    const stonesBox = document.getElementById('energy-stones');
+    stonesBox.innerHTML = ENERGY_STONES.map(s => `
+      <button class="stone" type="button" data-energy="${s.id}">
+        <span class="stone-title">${s.title}</span>
+        <span class="stone-sub">${s.sub}</span>
+      </button>`).join('');
+
+    stonesBox.querySelectorAll('[data-energy]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        vibrate(14);
+        playWaterPing();
+        umbralChoice.energy = btn.dataset.energy;
+        umbralChoice.body = null;
+        umbralChoice.clarity = null;
+        document.querySelectorAll('#q-body-chips .chip, #q-clarity-chips .chip').forEach(c => c.classList.remove('selected'));
+        showUmbralStep(2);
+      });
+    });
+
+    document.querySelectorAll('#q-body-chips .chip').forEach(c => {
+      c.addEventListener('click', () => {
+        document.querySelectorAll('#q-body-chips .chip').forEach(x => x.classList.remove('selected'));
+        c.classList.add('selected');
+        umbralChoice.body = c.dataset.qbody;
+        maybeFinishUmbral();
+      });
+    });
+
+    document.querySelectorAll('#q-clarity-chips .chip').forEach(c => {
+      c.addEventListener('click', () => {
+        document.querySelectorAll('#q-clarity-chips .chip').forEach(x => x.classList.remove('selected'));
+        c.classList.add('selected');
+        umbralChoice.clarity = c.dataset.qclarity;
+        maybeFinishUmbral();
+      });
+    });
+
+    document.getElementById('umbral-back-1').addEventListener('click', () => showUmbralStep(1));
+    document.getElementById('umbral-reset-btn').addEventListener('click', () => {
+      clearInterval(silenceTimer);
+      document.getElementById('umbral-silence-box').classList.add('hidden');
+      showUmbralStep(1);
+    });
+
+    function maybeFinishUmbral() {
+      if (!umbralChoice.body || !umbralChoice.clarity) return;
+      const e = ENERGY_STONES.find(x => x.id === umbralChoice.energy) || ENERGY_STONES[0];
+      const rit = RITUALS_DATA.find(r => r.id === (umbralChoice.clarity === 'niebla' ? 'fuego' : e.ritual)) || RITUALS_DATA[0];
+      const keyObj = KEYS_DATA.find(k => k.id === e.key) || KEYS_DATA[7];
+
+      document.getElementById('rec-headline').textContent = umbralChoice.clarity === 'niebla'
+        ? 'Primero despejamos la niebla'
+        : `Tu energía pide ${rit.name.toLowerCase()}`;
+      document.getElementById('rec-ritual-name').textContent = rit.name;
+      document.getElementById('rec-ritual-desc').textContent = rit.desc;
+      document.getElementById('rec-open-ritual-btn').onclick = () => openRitual(rit.id);
+
+      document.getElementById('rec-practice-name').textContent = e.practice;
+      document.getElementById('rec-practice-desc').textContent = e.pDesc;
+      document.getElementById('rec-open-practice-btn').onclick = () => navigate('sonido');
+
+      document.getElementById('rec-matter-gesture').textContent = `«${e.gesture}»`;
+      document.getElementById('rec-principle-title').textContent = `${keyObj.name} · ${keyObj.sutil}`;
+      document.getElementById('rec-principle-quote').textContent = `«${keyObj.essence}»`;
+
+      setTimeout(() => showUmbralStep(3), 240);
+    }
+
+    document.getElementById('umbral-silence-btn').addEventListener('click', () => {
+      const box = document.getElementById('umbral-silence-box');
+      const cnt = document.getElementById('umbral-silence-count');
+      box.classList.remove('hidden');
+      clearInterval(silenceTimer);
+      let left = 60;
+      cnt.textContent = left;
+      playBowl(216, 6, 0.7);
+      silenceTimer = setInterval(() => {
+        left--;
+        cnt.textContent = left;
+        if (left <= 0) {
+          clearInterval(silenceTimer);
+          playBowl(432, 7, 0.8);
+          showToast('60 segundos de presencia completados.');
+        }
+      }, 1000);
+    });
+
+    /* ==========================================================================
+       2. RITUALES (7 Fullscreen Immersive Rituals)
+       ========================================================================== */
+    let ritualAnimId = null;
+    let ritualInterval = null;
+    let ritualHoldTimer = null;
+
+    function renderRitualGrid() {
+      const grid = document.getElementById('ritual-grid');
+      grid.innerHTML = RITUALS_DATA.map(r => `
+        <button class="ritual-card" type="button" data-open-ritual="${r.id}">
+          <div class="ritual-card-head">
+            <div class="ritual-glyph">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">${r.glyph}</svg>
+            </div>
+            <span class="ritual-meta">${r.meta}</span>
+          </div>
+          <div class="ritual-name">${r.name}</div>
+          <p class="ritual-desc">${r.desc}</p>
+          <span class="small" style="color:var(--gold); letter-spacing:0.12em; text-transform:uppercase; font-size:10px;">${t('Entrar al ritual →', r.sutil)}</span>
+        </button>`).join('');
+      grid.querySelectorAll('[data-open-ritual]').forEach(b => b.addEventListener('click', () => openRitual(b.dataset.openRitual)));
+    }
+
+    function cleanupRitual() {
+      if (ritualAnimId) { cancelAnimationFrame(ritualAnimId); ritualAnimId = null; }
+      if (ritualInterval) { clearInterval(ritualInterval); ritualInterval = null; }
+      if (ritualHoldTimer) { clearInterval(ritualHoldTimer); ritualHoldTimer = null; }
+      stopSpeech();
+      const cv = document.getElementById('ritual-canvas');
+      cv.classList.remove('interactive');
+      cv.onclick = null;
+      const ctx = cv.getContext('2d');
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      const ov = document.getElementById('ritual-overlay');
+      ov.classList.remove('solar-glow');
+      document.getElementById('ritual-body').classList.remove('passthrough');
+    }
+
+    function closeRitual() {
+      cleanupRitual();
+      document.getElementById('ritual-overlay').classList.remove('open');
+    }
+    document.getElementById('ritual-close-btn').addEventListener('click', closeRitual);
+
+    document.getElementById('ritual-audio-toggle').addEventListener('click', e => {
+      const on = toggleSoundLayer('calido');
+      e.target.style.color = on ? 'var(--gold)' : '';
+    });
+    document.getElementById('ritual-voice-toggle').addEventListener('click', e => {
+      state.voice = !state.voice;
+      saveState();
+      e.target.style.color = state.voice ? 'var(--gold)' : '';
+      showToast(state.voice ? 'Voz guía activada.' : 'Voz guía silenciada.');
+    });
+
+    function recordRitualDone(planeId, minutes = 3) {
+      state.ritualsCompleted++;
+      state.minutesPresent += minutes;
+      if (planeId && state.planeGlow[planeId] !== undefined) state.planeGlow[planeId] = Math.min(5, state.planeGlow[planeId] + 1);
+      state.history.unshift({ date: new Date().toISOString(), plane: planeId });
+      if (state.history.length > 24) state.history.pop();
+      saveState();
+      renderMandala();
+    }
+
+    function sizeRitualCanvas() {
+      const cv = document.getElementById('ritual-canvas');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = window.innerWidth * dpr;
+      cv.height = window.innerHeight * dpr;
+      const ctx = cv.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { cv, ctx, w: window.innerWidth, h: window.innerHeight };
+    }
+
+    function openRitual(id) {
+      cleanupRitual();
+      const ov = document.getElementById('ritual-overlay');
+      const body = document.getElementById('ritual-body');
+      ov.classList.add('open');
+      playBowl(216, 6, 0.75);
+
+      if (id === 'fuego') runRitualFire(body);
+      else if (id === 'agua') runRitualWater(body);
+      else if (id === 'sol') runRitualSun(body, ov);
+      else if (id === 'hogar') runRitualHome(body);
+      else if (id === 'noche') runRitualNight(body);
+      else if (id === 'semilla') runRitualSeed(body);
+      else if (id === 'mala') runRitualMala(body);
+    }
+
+    /* --- Ritual 1: Soltar al Fuego --- */
+    function runRitualFire(body) {
+      const loads = ['Tensión mental', 'Herida o rencor', 'Miedo o duda', 'Cansancio ajeno', 'Necesidad de control', 'Ruido externo', 'Culpa pasada'];
+      const chosen = new Set();
+      speakText('Elige aquello que hoy estás lista para soltar al fuego.');
+      body.innerHTML = `
+        <div class="kicker">Soltar al Fuego · Umbral</div>
+        <h2 class="question-text">¿Qué carga deseas liberar hoy?</h2>
+        <div class="chip-row" id="fire-chips">${loads.map(l => `<button class="chip" type="button" data-fl="${l}">${l}</button>`).join('')}</div>
+        <button class="btn-gold mt-12" type="button" id="fire-next-btn">Continuar</button>`;
+      body.querySelectorAll('[data-fl]').forEach(b => b.onclick = () => {
+        b.classList.toggle('selected');
+        if (chosen.has(b.dataset.fl)) chosen.delete(b.dataset.fl); else chosen.add(b.dataset.fl);
+      });
+      document.getElementById('fire-next-btn').onclick = () => {
+        if (!chosen.size) { showToast('Toca al menos una piedra para soltar.'); return; }
+        body.innerHTML = `
+          <div class="kicker">Acto simbólico</div>
+          <h2 class="question-text">Mantén pulsado para transmutar</h2>
+          <p class="small muted">${Array.from(chosen).join(' · ')}</p>
+          <button class="hold-orb mt-12" type="button" id="fire-hold-btn">
+            <svg class="progress-ring" viewBox="0 0 188 188"><circle id="fire-ring-c" cx="94" cy="94" r="90" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="565.5" stroke-dashoffset="565.5" stroke-linecap="round"/></svg>
+            <span class="hold-label">Mantén pulsado 3.5 s</span>
+          </button>`;
+        const { ctx, w, h } = sizeRitualCanvas();
+        const sparks = [];
+        let pct = 0, holding = false, done = false;
+        const ringC = document.getElementById('fire-ring-c');
+        const orb = document.getElementById('fire-hold-btn');
+
+        const spawn = () => {
+          for (let i = 0; i < 4; i++) {
+            sparks.push({ x: w / 2 + (Math.random() - 0.5) * 90, y: h * 0.56, vy: -Math.random() * 3.2 - 1.2, vx: (Math.random() - 0.5) * 1.4, r: Math.random() * 3 + 1.2, a: 1 });
+          }
+        };
+        const loop = () => {
+          ctx.clearRect(0, 0, w, h);
+          if (holding && !done) spawn();
+          sparks.forEach((p, idx) => {
+            p.x += p.vx; p.y += p.vy; p.a -= 0.015;
+            if (p.a <= 0) { sparks.splice(idx, 1); return; }
+            ctx.fillStyle = `rgba(217, 181, 115, ${p.a})`;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+          });
+          ritualAnimId = requestAnimationFrame(loop);
+        };
+        ritualAnimId = requestAnimationFrame(loop);
+
+        const finish = () => {
+          done = true; holding = false; clearInterval(ritualHoldTimer);
+          playBowl(256, 8, 1); vibrate(30);
+          recordRitualDone('emocional', 3);
+          speakText('Abre las palmas hacia arriba y exhala lento tres veces. Lo que sueltas deja espacio para tu verdad.');
+          body.innerHTML = `
+            <div class="kicker">Sello</div>
+            <h2 class="display-title" style="font-size:36px;">Disuelto en luz</h2>
+            <p class="question-text" style="font-size:22px; color:var(--text-muted);">«Abre las palmas hacia arriba y exhala lento por la boca tres veces.»</p>
+            <p class="serif" style="font-size:22px; color:var(--gold); font-style:italic;">Lo que sueltas deja espacio para tu verdad.</p>
+            <button class="btn-gold mt-12" type="button" id="ritual-end-btn">Cerrar ritual</button>`;
+          document.getElementById('ritual-end-btn').onclick = closeRitual;
+        };
+
+        const startHold = e => {
+          e.preventDefault();
+          if (done) return;
+          holding = true; orb.classList.add('holding');
+          clearInterval(ritualHoldTimer);
+          ritualHoldTimer = setInterval(() => {
+            pct = Math.min(1, pct + 0.03);
+            ringC.style.strokeDashoffset = (565.5 * (1 - pct)).toFixed(1);
+            if (pct >= 1) finish();
+          }, 100);
+        };
+        const endHold = () => { holding = false; orb.classList.remove('holding'); clearInterval(ritualHoldTimer); };
+        orb.addEventListener('pointerdown', startHold);
+        window.addEventListener('pointerup', endHold);
+        orb.addEventListener('pointerleave', endHold);
+      };
+    }
+
+    /* --- Ritual 2: Agua y Espejo --- */
+    function runRitualWater(body) {
+      let target = '', balm = '';
+      body.innerHTML = `
+        <div class="kicker">Agua y Espejo · Umbral</div>
+        <h2 class="question-text">¿Hacia dónde deseas enviar agua y paz?</h2>
+        <div class="chip-row">${['Hacia mí', 'Hacia otra persona', 'Hacia una situación', 'Hacia el pasado'].map(x => `<button class="chip" type="button" data-wt="${x}">${x}</button>`).join('')}</div>`;
+      body.querySelectorAll('[data-wt]').forEach(b => b.onclick = () => {
+        target = b.dataset.wt;
+        body.innerHTML = `
+          <div class="kicker">Elige el bálsamo</div>
+          <h2 class="question-text">¿Qué cualidad ofreces ${target.toLowerCase()}?</h2>
+          <div class="chip-row">${['Comprensión', 'Perdón', 'Límite amoroso', 'Compasión', 'Aceptación'].map(x => `<button class="chip" type="button" data-wb="${x}">${x}</button>`).join('')}</div>`;
+        body.querySelectorAll('[data-wb]').forEach(bb => bb.onclick = () => {
+          balm = bb.dataset.wb;
+          const { cv, ctx, w, h } = sizeRitualCanvas();
+          cv.classList.add('interactive');
+          body.classList.add('passthrough');
+          const ripples = [];
+          let taps = 0;
+
+          const draw = () => {
+            ctx.clearRect(0, 0, w, h);
+            ripples.forEach((r, i) => {
+              r.rad += 1.6; r.a -= 0.008;
+              if (r.a <= 0) { ripples.splice(i, 1); return; }
+              ctx.strokeStyle = `rgba(217, 181, 115, ${r.a})`;
+              ctx.lineWidth = 1.4;
+              ctx.beginPath(); ctx.arc(r.x, r.y, r.rad, 0, Math.PI * 2); ctx.stroke();
+            });
+            ritualAnimId = requestAnimationFrame(draw);
+          };
+          ritualAnimId = requestAnimationFrame(draw);
+
+          body.innerHTML = `
+            <div class="kicker">${balm} · ${target}</div>
+            <h2 class="question-text">Toca el estanque 5 veces</h2>
+            <p class="small muted" id="water-taps">Ondas expandidas: 0 / 5</p>`;
+
+          cv.onclick = e => {
+            const x = e.clientX, y = e.clientY;
+            ripples.push({ x, y, rad: 8, a: 0.85 }, { x, y, rad: 22, a: 0.45 });
+            playWaterPing(); vibrate(12);
+            taps++;
+            const lbl = document.getElementById('water-taps');
+            if (lbl) lbl.textContent = `Ondas expandidas: ${Math.min(5, taps)} / 5`;
+            if (taps === 5) {
+              cv.classList.remove('interactive');
+              cv.onclick = null;
+              body.classList.remove('passthrough');
+              recordRitualDone('relacional', 4);
+              speakText('Lleva una mano al corazón y otra al vientre. Siente el calor de tus propias manos.');
+              body.innerHTML = `
+                <div class="kicker">Sello</div>
+                <h2 class="display-title" style="font-size:36px;">Quietud espejo</h2>
+                <p class="question-text" style="font-size:22px; color:var(--text-muted);">«Lleva una mano al corazón y otra al vientre. Siente el calor de tus propias manos.»</p>
+                <button class="btn-gold mt-12" type="button" id="ritual-end-btn">Cerrar ritual</button>`;
+              document.getElementById('ritual-end-btn').onclick = closeRitual;
+            }
+          };
+        });
+      });
+    }
+
+    /* --- Ritual 3: Encarnar el Sol --- */
+    function runRitualSun(body, ov) {
+      const steps = ['Soltar mandíbula y hombros', 'Abrir el pecho al inhalar', 'Mirar hacia la luz natural'];
+      let idx = 0;
+      const showStep = () => {
+        if (idx >= steps.length) {
+          ov.classList.add('solar-glow');
+          const quals = ['Verdad', 'Calma', 'Amor', 'Alegría', 'Valentía serena', 'Presencia', 'Libertad'];
+          body.innerHTML = `
+            <div class="kicker">Despertar solar</div>
+            <h2 class="question-text">Elige una cualidad para encarnar hoy</h2>
+            <div class="chip-row">${quals.map(q => `<button class="chip" type="button" data-sq="${q}">${q}</button>`).join('')}</div>`;
+          body.querySelectorAll('[data-sq]').forEach(b => b.onclick = () => {
+            playBowl(384, 7, 0.9);
+            recordRitualDone('energetico', 3);
+            const qual = b.dataset.sq;
+            body.innerHTML = `
+              <div class="kicker">Sello solar</div>
+              <h2 class="display-title" style="font-size:42px; color:var(--gold);">${qual}</h2>
+              <p class="small muted">Invitación opcional: 60 segundos de movimiento o baile libre.</p>
+              <div class="serif" id="sun-timer" style="font-size:36px;">01:00</div>
+              <div class="row">
+                <button class="btn-ghost-gold" type="button" id="sun-move-btn">Iniciar 60 s</button>
+                <button class="btn-gold" type="button" id="ritual-end-btn">Cerrar ritual</button>
+              </div>`;
+            document.getElementById('ritual-end-btn').onclick = closeRitual;
+            document.getElementById('sun-move-btn').onclick = () => {
+              let l = 60;
+              clearInterval(ritualInterval);
+              ritualInterval = setInterval(() => {
+                l--;
+                document.getElementById('sun-timer').textContent = `00:${String(l).padStart(2, '0')}`;
+                if (l <= 0) { clearInterval(ritualInterval); playBowl(432, 7, 0.8); showToast('Energía solar integrada.'); }
+              }, 1000);
+            };
+          });
+          return;
+        }
+        body.innerHTML = `
+          <div class="kicker">Paso ${idx + 1} de 3</div>
+          <h2 class="display-title" style="font-size:34px;">${steps[idx]}</h2>
+          <p class="small muted">Haz el gesto físico real y confirma cuando lo sientas.</p>
+          <button class="btn-gold mt-12" type="button" id="sun-confirm-btn">Hecho · Siguiente</button>`;
+        document.getElementById('sun-confirm-btn').onclick = () => { playWaterPing(); idx++; showStep(); };
+      };
+      showStep();
+    }
+
+    /* --- Ritual 4: Umbral del Hogar --- */
+    function runRitualHome(body) {
+      let zone = '', mins = 3;
+      body.innerHTML = `
+        <div class="kicker">Umbral del Hogar · Correspondencia</div>
+        <h2 class="question-text">¿Qué espacio físico vas a honrar?</h2>
+        <div class="chip-row">${['Un rincón de casa', 'Tu escritorio o mesa', 'Un cajón o prenda', 'Tu pantalla / archivos', 'Tu espacio de descanso'].map(z => `<button class="chip" type="button" data-hz="${z}">${z}</button>`).join('')}</div>`;
+      body.querySelectorAll('[data-hz]').forEach(b => b.onclick = () => {
+        zone = b.dataset.hz;
+        body.innerHTML = `
+          <div class="kicker">${zone}</div>
+          <h2 class="question-text">Elige intención y tiempo</h2>
+          <div class="chip-row">${['Despejar', 'Honrar', 'Renovar'].map(i => `<button class="chip" type="button" data-hi="${i}">${i}</button>`).join('')}</div>
+          <div class="chip-row mt-8">
+            <button class="chip selected" type="button" data-hm="3">3 minutos</button>
+            <button class="chip" type="button" data-hm="5">5 minutos</button>
+          </div>
+          <button class="btn-gold mt-16" type="button" id="home-start-btn">Iniciar campana</button>`;
+        body.querySelectorAll('[data-hi]').forEach(x => x.onclick = () => { body.querySelectorAll('[data-hi]').forEach(k => k.classList.remove('selected')); x.classList.add('selected'); });
+        body.querySelectorAll('[data-hm]').forEach(x => x.onclick = () => { body.querySelectorAll('[data-hm]').forEach(k => k.classList.remove('selected')); x.classList.add('selected'); mins = Number(x.dataset.hm); });
+        document.getElementById('home-start-btn').onclick = () => {
+          playBowl(174, 7, 0.85);
+          let sec = mins * 60;
+          body.innerHTML = `
+            <div class="kicker">Ordena en silencio</div>
+            <div class="serif" id="home-clock" style="font-size:62px; color:var(--gold);">${String(mins).padStart(2, '0')}:00</div>
+            <p class="small muted">Suelta la pantalla. La campana sonará al terminar.</p>
+            <button class="btn-ghost-gold mt-16" type="button" id="home-done-btn">Mi espacio refleja mi paz</button>`;
+          ritualInterval = setInterval(() => {
+            sec--;
+            const m = Math.floor(sec / 60), s = sec % 60;
+            const c = document.getElementById('home-clock');
+            if (c) c.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            if (sec <= 0) { clearInterval(ritualInterval); playBowl(256, 8, 0.9); }
+          }, 1000);
+          document.getElementById('home-done-btn').onclick = () => {
+            clearInterval(ritualInterval);
+            playBowl(432, 7, 0.8);
+            recordRitualDone('entorno', mins);
+            closeRitual();
+            showToast('Espacio honrado.');
+          };
+        };
+      });
+    }
+
+    /* --- Ritual 5: Cierre de Noche --- */
+    function runRitualNight(body) {
+      const embers = ['Lo pendiente', 'Las palabras ajenas', 'El esfuerzo', 'La incertidumbre del mañana'];
+      let off = 0;
+      body.innerHTML = `
+        <div class="kicker">Cierre de Noche</div>
+        <h2 class="question-text">Toca cada brasa para apagarla en paz</h2>
+        <div class="ember-grid mt-12">${embers.map(e => `<button class="ember-btn" type="button">${e}</button>`).join('')}</div>`;
+      body.querySelectorAll('.ember-btn').forEach(b => b.onclick = () => {
+        if (b.classList.contains('extinguished')) return;
+        b.classList.add('extinguished');
+        playWoodTap(); off++;
+        if (off === embers.length) {
+          setTimeout(() => {
+            const gifts = ['Un rayo de sol', 'Respirar', 'Música', 'Mi cuerpo', 'Un límite sano', 'Naturaleza o animales', 'Un gesto amable', 'Descansar', 'Comida que me nutre', 'Silencio'];
+            let picked = 0;
+            body.innerHTML = `
+              <div class="kicker">Gratitud sencilla</div>
+              <h2 class="question-text">Elige 3 regalos de hoy</h2>
+              <div class="chip-row">${gifts.map(g => `<button class="chip" type="button">${g}</button>`).join('')}</div>`;
+            body.querySelectorAll('.chip').forEach(c => c.onclick = () => {
+              if (c.classList.contains('selected')) return;
+              c.classList.add('selected'); playWaterPing(); picked++;
+              if (picked >= 3) {
+                setTimeout(() => {
+                  recordRitualDone('fisico', 4);
+                  body.innerHTML = `
+                    <div class="kicker">Descanso</div>
+                    <h2 class="display-title" style="font-size:36px;">Buenas noches</h2>
+                    <p class="small muted">Puedes dejar sonando lluvia suave o cerrar el día en silencio.</p>
+                    <div class="row mt-12">
+                      <button class="btn-ghost-gold" type="button" id="night-rain-btn">Lluvia en ventana</button>
+                      <button class="btn-gold" type="button" id="ritual-end-btn">Descansar</button>
+                    </div>`;
+                  document.getElementById('night-rain-btn').onclick = () => { toggleSoundLayer('lluvia'); showToast('Lluvia activada.'); };
+                  document.getElementById('ritual-end-btn').onclick = closeRitual;
+                }, 420);
+              }
+            });
+          }, 480);
+        }
+      });
+    }
+
+    /* --- Ritual 6: Semilla de Intención --- */
+    function runRitualSeed(body) {
+      let plane = '', seed = '';
+      body.innerHTML = `
+        <div class="kicker">Semilla de Intención</div>
+        <h2 class="question-text">¿Qué plano deseas armonizar?</h2>
+        <div class="chip-row">${PLANES_DATA.map(p => `<button class="chip" type="button" data-sp="${p.id}">${p.name}</button>`).join('')}</div>`;
+      body.querySelectorAll('[data-sp]').forEach(b => b.onclick = () => {
+        plane = b.dataset.sp;
+        const seeds = ['Calma firme', 'Claridad sin prisa', 'Amor con límites', 'Verdad simple', 'Creatividad viva', 'Confianza serena', 'Abundancia consciente'];
+        body.innerHTML = `
+          <div class="kicker">Elige tu semilla</div>
+          <h2 class="question-text">¿Qué frecuencia plantas hoy?</h2>
+          <div class="chip-row">${seeds.map(s => `<button class="chip" type="button" data-ss="${s}">${s}</button>`).join('')}</div>`;
+        body.querySelectorAll('[data-ss]').forEach(bb => bb.onclick = () => {
+          seed = bb.dataset.ss;
+          body.innerHTML = `
+            <div class="kicker">${seed}</div>
+            <h2 class="question-text">Mantén pulsado para plantar la semilla</h2>
+            <button class="hold-orb mt-12" type="button" id="seed-hold-btn">
+              <svg class="progress-ring" viewBox="0 0 188 188"><circle id="seed-ring-c" cx="94" cy="94" r="90" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="565.5" stroke-dashoffset="565.5" stroke-linecap="round"/></svg>
+              <span class="hold-label">Mantén 3 s</span>
+            </button>`;
+          let pct = 0;
+          const ringC = document.getElementById('seed-ring-c');
+          const orb = document.getElementById('seed-hold-btn');
+          const finish = () => {
+            clearInterval(ritualHoldTimer);
+            playBowl(432, 8, 0.9); vibrate(28);
+            recordRitualDone(plane, 2);
+            body.innerHTML = `
+              <div class="kicker">Semilla plantada</div>
+              <svg width="110" height="110" viewBox="0 0 120 120" fill="none" stroke="var(--gold)" stroke-width="1.2">
+                <circle cx="60" cy="60" r="24"/>
+                <circle cx="60" cy="36" r="24"/><circle cx="60" cy="84" r="24"/>
+                <circle cx="39" cy="48" r="24"/><circle cx="81" cy="48" r="24"/>
+                <circle cx="39" cy="72" r="24"/><circle cx="81" cy="72" r="24"/>
+              </svg>
+              <h2 class="display-title" style="font-size:34px;">${seed}</h2>
+              <p class="small muted">Acompáñala hoy con un gesto pequeño y real.</p>
+              <button class="btn-gold mt-12" type="button" id="ritual-end-btn">Cerrar ritual</button>`;
+            document.getElementById('ritual-end-btn').onclick = closeRitual;
+          };
+          orb.addEventListener('pointerdown', e => {
+            e.preventDefault(); orb.classList.add('holding');
+            clearInterval(ritualHoldTimer);
+            ritualHoldTimer = setInterval(() => {
+              pct = Math.min(1, pct + 0.034);
+              ringC.style.strokeDashoffset = (565.5 * (1 - pct)).toFixed(1);
+              if (pct >= 1) finish();
+            }, 100);
+          });
+          const stop = () => { orb.classList.remove('holding'); clearInterval(ritualHoldTimer); };
+          window.addEventListener('pointerup', stop);
+          orb.addEventListener('pointerleave', stop);
+        });
+      });
+    }
+
+    /* --- Ritual 7: Mala de Presencia --- */
+    function runRitualMala(body) {
+      let total = 27, mantra = 'Habito el presente';
+      const mantras = ['Habito el presente', 'Suelto, confío, soy', 'Paz, verdad y amor', 'So Hum', 'Om Mani Padme Hum', 'Lokah Samastah', 'En silencio'];
+      body.innerHTML = `
+        <div class="kicker">Mala de Presencia</div>
+        <h2 class="question-text">Elige cuentas y frase</h2>
+        <div class="chip-row">${[27, 54, 108].map(n => `<button class="chip ${n === 27 ? 'selected' : ''}" type="button" data-mn="${n}">${n}</button>`).join('')}</div>
+        <div class="chip-row mt-8">${mantras.map((m, i) => `<button class="chip ${i === 0 ? 'selected' : ''}" type="button" data-mm="${m}">${m}</button>`).join('')}</div>
+        <button class="btn-gold mt-16" type="button" id="mala-start-btn">Comenzar</button>`;
+      body.querySelectorAll('[data-mn]').forEach(b => b.onclick = () => { body.querySelectorAll('[data-mn]').forEach(x => x.classList.remove('selected')); b.classList.add('selected'); total = Number(b.dataset.mn); });
+      body.querySelectorAll('[data-mm]').forEach(b => b.onclick = () => { body.querySelectorAll('[data-mm]').forEach(x => x.classList.remove('selected')); b.classList.add('selected'); mantra = b.dataset.mm; });
+      document.getElementById('mala-start-btn').onclick = () => {
+        let count = 0;
+        const r = 104, circ = 2 * Math.PI * r;
+        body.innerHTML = `
+          <div class="kicker">${mantra}</div>
+          <div class="mala-stage" id="mala-tap-zone" aria-label="Toca para avanzar una cuenta">
+            <svg width="240" height="240" viewBox="0 0 240 240" style="position:absolute; inset:0; transform:rotate(-90deg);">
+              <circle cx="120" cy="120" r="${r}" fill="none" stroke="var(--border)" stroke-width="2"/>
+              <circle id="mala-arc" cx="120" cy="120" r="${r}" fill="none" stroke="var(--gold)" stroke-width="3" stroke-dasharray="${circ}" stroke-dashoffset="${circ}" stroke-linecap="round"/>
+            </svg>
+            <div class="center">
+              <div class="mala-count" id="mala-num">0</div>
+              <div class="small muted">de ${total}</div>
+            </div>
+          </div>
+          <p class="small muted">Toca el círculo para avanzar cada cuenta.</p>`;
+        document.getElementById('mala-tap-zone').onclick = () => {
+          count++;
+          playWoodTap(); vibrate(12);
+          document.getElementById('mala-num').textContent = count;
+          document.getElementById('mala-arc').style.strokeDashoffset = (circ * (1 - Math.min(1, count / total))).toFixed(1);
+          if (count >= total) {
+            playBowl(216, 8, 1); vibrate(30);
+            recordRitualDone('esencial', total === 108 ? 8 : 3);
+            showToast('Ciclo de cuentas completado.');
+            closeRitual();
+          }
+        };
+      };
+    }
+
+    /* ==========================================================================
+       3. PLANOS (Harmonic Mandala + Guided Touch Questions & Practices)
+       ========================================================================== */
+    let activePlaneId = 'fisico';
+    let activePlaneTab = 'preguntas';
+
+    function renderMandala() {
+      const svg = document.getElementById('mandala-svg');
+      const cx = 190, cy = 190, orbit = 122;
+      const isDark = state.theme === 'noche';
+      const lineCol = isDark ? 'rgba(217,181,115,0.2)' : 'rgba(154,110,46,0.22)';
+
+      let out = `<circle cx="${cx}" cy="${cy}" r="${orbit}" fill="none" stroke="${lineCol}" stroke-width="1"/>`;
+      out += `<circle cx="${cx}" cy="${cy}" r="34" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="1"/>`;
+      out += `<text x="${cx}" y="${cy + 3}" text-anchor="middle" fill="var(--gold)" font-family="Cormorant Garamond, serif" font-size="14">Esencia</text>`;
+
+      PLANES_DATA.forEach((p, i) => {
+        const a = (Math.PI * 2 * i) / PLANES_DATA.length - Math.PI / 2;
+        const x = cx + orbit * Math.cos(a);
+        const y = cy + orbit * Math.sin(a);
+        const sel = p.id === activePlaneId;
+        const glow = state.planeGlow[p.id] || 0;
+        out += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${lineCol}" stroke-width="0.9"/>`;
+        out += `<g class="mandala-node" data-plane="${p.id}">
+          <circle class="node-halo" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${sel ? 30 : 25}" fill="${sel ? 'var(--gold-soft)' : 'var(--surface)'}" stroke="${sel ? 'var(--gold)' : lineCol}" stroke-width="${sel ? 1.8 : 1.1}"/>
+          ${glow > 0 ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="var(--gold)" opacity="${Math.min(1, 0.35 + glow * 0.14)}"/>` : ''}
+          <text x="${x.toFixed(1)}" y="${(y + 42).toFixed(1)}" text-anchor="middle" fill="${sel ? 'var(--gold)' : 'var(--text-muted)'}" font-size="11" font-weight="${sel ? 600 : 500}" letter-spacing="0.06em">${p.name.toUpperCase()}</text>
+        </g>`;
+      });
+      svg.innerHTML = out;
+      svg.querySelectorAll('[data-plane]').forEach(g => g.addEventListener('click', () => {
+        activePlaneId = g.dataset.plane;
+        vibrate(10);
+        renderMandala();
+        renderPlaneDetail();
+      }));
+    }
+
+    document.querySelectorAll('[data-ptab]').forEach(b => b.addEventListener('click', () => {
+      activePlaneTab = b.dataset.ptab;
+      document.querySelectorAll('[data-ptab]').forEach(x => x.classList.toggle('active', x.dataset.ptab === activePlaneTab));
+      renderPlaneDetail();
+    }));
+
+    function renderPlaneDetail() {
+      const p = PLANES_DATA.find(x => x.id === activePlaneId) || PLANES_DATA[0];
+      document.getElementById('plane-kicker').textContent = t(`Plano ${p.name}`, p.sutil);
+      document.getElementById('plane-title').textContent = p.name;
+      const body = document.getElementById('plane-tab-body');
+
+      if (activePlaneTab === 'preguntas') {
+        body.innerHTML = `<div class="stack">${p.questions.map((item, qi) => `
+          <div class="practice-item">
+            <div class="serif" style="font-size:21px;">${item.q}</div>
+            <div class="chip-row" style="justify-content:flex-start;">
+              ${item.opts.map((o, oi) => `<button class="chip" type="button" data-pq="${qi}" data-po="${oi}">${o}</button>`).join('')}
+            </div>
+            <p class="small" style="color:var(--gold); min-height:18px;" id="pq-reply-${qi}"></p>
+          </div>`).join('')}</div>`;
+        body.querySelectorAll('[data-pq]').forEach(btn => btn.onclick = () => {
+          const qi = Number(btn.dataset.pq), oi = Number(btn.dataset.po);
+          btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+          btn.classList.add('selected');
+          document.getElementById('pq-reply-' + qi).textContent = p.questions[qi].reply[oi];
+        });
+      } else if (activePlaneTab === 'practicas') {
+        body.innerHTML = `<div class="stack">${p.practices.map((pr, i) => `
+          <div class="practice-item">
+            <div class="row-between">
+              <strong class="serif" style="font-size:21px; font-weight:500;">${pr.title}</strong>
+              ${pr.go ? `<button class="btn-ghost-gold" type="button" data-pgo="${pr.go}">Abrir</button>` : ''}
+              ${pr.goRitual ? `<button class="btn-ghost-gold" type="button" data-prit="${pr.goRitual}">Ritual</button>` : ''}
+              ${pr.custom ? `<button class="btn-ghost-gold" type="button" data-pcust="${pr.custom}">Iniciar</button>` : ''}
+            </div>
+            <p class="small muted">${pr.desc}</p>
+            <div id="pcust-area-${i}"></div>
+          </div>`).join('')}</div>`;
+        body.querySelectorAll('[data-pgo]').forEach(b => b.onclick = () => navigate(b.dataset.pgo));
+        body.querySelectorAll('[data-prit]').forEach(b => b.onclick = () => openRitual(b.dataset.prit));
+        body.querySelectorAll('[data-pcust]').forEach(b => b.onclick = () => {
+          const box = b.closest('.practice-item').querySelector('[id^="pcust-area-"]');
+          if (b.dataset.pcust === 'clarityFilter') renderInlineClarityFilter(box);
+          else if (b.dataset.pcust === 'virtues') renderInlineVirtues(box);
+          else if (b.dataset.pcust === 'boundaryFilter') renderInlineBoundary(box);
+          else if (b.dataset.pcust === 'hypnosis') renderInlineHypnosis(box);
+        });
+      } else {
+        const k = KEYS_DATA.find(x => x.id === p.key) || KEYS_DATA[0];
+        body.innerHTML = `
+          <div class="practice-item">
+            <div class="kicker">${k.name} · ${k.sutil}</div>
+            <p class="serif" style="font-size:24px; line-height:1.35;">«${k.essence}»</p>
+            <p class="small muted mt-8">${k.daily}</p>
+            <div class="mt-12">
+              <button class="btn-gold" type="button" id="plane-rit-btn">Practicar su ritual</button>
+            </div>
+          </div>`;
+        document.getElementById('plane-rit-btn').onclick = () => openRitual(p.ritual);
+      }
+    }
+
+    function renderInlineClarityFilter(box) {
+      const qs = [
+        '¿Es un hecho observable o una suposición?',
+        '¿Llevas cansancio o falta de sueño?',
+        '¿Sientes expansión calma o prisa/miedo?',
+        '¿Pide actuar ahora o esperar 24 h?'
+      ];
+      const opts = [['Hecho', 'Suposición'], ['Descansada', 'Cansada'], ['Calma', 'Prisa/miedo'], ['Esperar 24 h', 'Urgencia']];
+      const ans = [null, null, null, null];
+      box.innerHTML = `<div class="stack mt-8">${qs.map((q, i) => `
+        <div><div class="small mb-12" style="margin-bottom:6px;">${q}</div>
+        <div class="chip-row" style="justify-content:flex-start;">
+          <button class="chip" type="button" data-cfi="${i}" data-cfv="0">${opts[i][0]}</button>
+          <button class="chip" type="button" data-cfi="${i}" data-cfv="1">${opts[i][1]}</button>
+        </div></div>`).join('')}
+        <p class="serif" id="cf-verdict" style="font-size:22px; color:var(--gold);"></p></div>`;
+      box.querySelectorAll('[data-cfi]').forEach(b => b.onclick = () => {
+        const i = Number(b.dataset.cfi); ans[i] = Number(b.dataset.cfv);
+        b.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+        b.classList.add('selected');
+        if (ans.every(x => x !== null)) {
+          const sum = ans.reduce((a, c) => a + c, 0);
+          document.getElementById('cf-verdict').textContent = sum === 0 ? 'Veredicto: Intuición serena.' : (sum <= 2 ? 'Veredicto: Pausa necesaria.' : 'Veredicto: Posible ofuscación — descansa antes de decidir.');
+        }
+      });
+    }
+
+    function renderInlineVirtues(box) {
+      box.innerHTML = `
+        <div class="chip-row mt-8" style="justify-content:flex-start;">
+          ${VIRTUES_DATA.map((v, i) => `<button class="chip" type="button" data-vi="${i}">${v.name}</button>`).join('')}
+        </div>
+        <p class="small mt-12" id="virt-out" style="color:var(--gold);"></p>`;
+      box.querySelectorAll('[data-vi]').forEach(b => b.onclick = () => {
+        box.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+        b.classList.add('selected');
+        const v = VIRTUES_DATA[Number(b.dataset.vi)];
+        document.getElementById('virt-out').textContent = `${v.q} — Gesto: ${v.g}`;
+      });
+    }
+
+    function renderInlineBoundary(box) {
+      box.innerHTML = `
+        <div class="stack mt-8 small muted">
+          <p>· ¿Te deja tranquila después de interactuar?</p>
+          <p>· ¿Respeta tu «no» sin insistir ni castigar?</p>
+          <p>· ¿Hay reciprocidad real en cuidado y tiempo?</p>
+        </div>`;
+    }
+
+    function renderInlineHypnosis(box) {
+      const lines = [
+        'Suelta la frente, los párpados y la mandíbula.',
+        'Deja que los hombros caigan un centímetro más abajo.',
+        'Cada exhalación devuelve tu energía a tu propio centro.',
+        'Aquí y ahora no tienes nada que demostrar ni resolver.'
+      ];
+      let i = 0;
+      const draw = () => {
+        box.innerHTML = `<div class="center mt-8"><p class="serif" style="font-size:22px; color:var(--gold);">«${lines[i]}»</p><button class="btn-subtle mt-8" type="button" id="hyp-next">${i < lines.length - 1 ? 'Siguiente →' : 'Cerrar'}</button></div>`;
+        speakText(lines[i]);
+        document.getElementById('hyp-next').onclick = () => { i++; if (i < lines.length) draw(); else box.innerHTML = ''; };
+      };
+      draw();
+    }
+
+    /* ==========================================================================
+       4. SONIDO (Bowl, Landscapes, Breath Pacer, Timer)
+       ========================================================================== */
+    const soundTiles = document.getElementById('sound-tiles');
+    soundTiles.innerHTML = SOUND_LAYERS.map(l => `
+      <button class="sound-tile" type="button" data-sl="${l.id}">
+        <strong>${l.name}</strong>
+        <span>${l.sub}</span>
+      </button>`).join('');
+    soundTiles.querySelectorAll('[data-sl]').forEach(b => b.onclick = () => {
+      const on = toggleSoundLayer(b.dataset.sl);
+      b.classList.toggle('active', on);
+      vibrate(10);
+    });
+
+    document.getElementById('sound-master-vol').addEventListener('input', e => {
+      ensureAudio();
+      if (masterGain) masterGain.gain.value = Number(e.target.value);
+    });
+
+    document.querySelectorAll('#bowl-freq-chips .chip').forEach(b => b.onclick = () => {
+      document.querySelectorAll('#bowl-freq-chips .chip').forEach(x => x.classList.remove('selected'));
+      b.classList.add('selected');
+      selectedBowlFreq = Number(b.dataset.bfreq);
+      playBowl(selectedBowlFreq, 6.5, 0.9);
+    });
+
+    document.getElementById('temple-bowl-btn').addEventListener('click', () => {
+      playBowl(selectedBowlFreq, 8.5, 1);
+      vibrate(18);
+      ['bowl-ripple-1', 'bowl-ripple-2'].forEach((id, i) => {
+        const el = document.getElementById(id);
+        el.classList.remove('pulse');
+        void el.offsetWidth;
+        setTimeout(() => el.classList.add('pulse'), i * 240);
+      });
+    });
+
+    // Breathing Pacer
+    let bMode = 'coherencia', bCue = true, bTimer = null, bRunning = false;
+    const B_PRESETS = {
+      coherencia: [{ p: 'Inhala', d: 5, s: 1.5 }, { p: 'Exhala', d: 5, s: 0.9 }],
+      calma: [{ p: 'Inhala', d: 4, s: 1.5 }, { p: 'Sostén', d: 7, s: 1.5 }, { p: 'Exhala', d: 8, s: 0.85 }],
+      equilibrio: [{ p: 'Inhala', d: 4, s: 1.5 }, { p: 'Retén', d: 4, s: 1.5 }, { p: 'Exhala', d: 4, s: 0.85 }, { p: 'Pausa', d: 4, s: 0.85 }],
+      alterna: [{ p: 'Fosa izq · Inhala', d: 4, s: 1.48 }, { p: 'Sostén', d: 4, s: 1.48 }, { p: 'Fosa der · Exhala', d: 6, s: 0.86 }, { p: 'Pausa', d: 2, s: 0.86 }]
+    };
+    document.querySelectorAll('#breath-mode-chips .chip').forEach(b => b.onclick = () => {
+      document.querySelectorAll('#breath-mode-chips .chip').forEach(x => x.classList.remove('selected'));
+      b.classList.add('selected'); bMode = b.dataset.bmode;
+    });
+    document.getElementById('breath-cue-toggle').onclick = e => { bCue = !bCue; e.target.textContent = `Pulso sonoro: ${bCue ? 'Sí' : 'No'}`; };
+    document.getElementById('temple-breath-start').onclick = e => {
+      if (bRunning) {
+        clearInterval(bTimer); bRunning = false;
+        e.target.textContent = 'Iniciar respiración';
+        document.getElementById('temple-breath-orb').style.transform = 'scale(1)';
+        document.getElementById('temple-breath-phase').textContent = 'Listo';
+        document.getElementById('temple-breath-num').textContent = '—';
+        return;
+      }
+      const seq = B_PRESETS[bMode];
+      let idx = 0, left = seq[0].d;
+      bRunning = true; e.target.textContent = 'Detener';
+      const orb = document.getElementById('temple-breath-orb');
+      const apply = () => {
+        document.getElementById('temple-breath-phase').textContent = seq[idx].p;
+        document.getElementById('temple-breath-num').textContent = left;
+        orb.style.transitionDuration = seq[idx].d + 's';
+        orb.style.transform = `scale(${seq[idx].s})`;
+        if (bCue) playWoodTap();
+      };
+      apply();
+      bTimer = setInterval(() => {
+        left--;
+        if (left <= 0) { idx = (idx + 1) % seq.length; left = seq[idx].d; apply(); }
+        else document.getElementById('temple-breath-num').textContent = left;
+      }, 1000);
+    };
+
+    // Presence Timer
+    let tMins = 5, tInt = null;
+    document.querySelectorAll('#timer-chips .chip').forEach(b => b.onclick = () => {
+      document.querySelectorAll('#timer-chips .chip').forEach(x => x.classList.remove('selected'));
+      b.classList.add('selected'); tMins = Number(b.dataset.tmin);
+      clearInterval(tInt); tInt = null;
+      document.getElementById('temple-timer-display').textContent = `${String(tMins).padStart(2, '0')}:00`;
+      document.getElementById('temple-timer-start').textContent = 'Iniciar campana';
+    });
+    document.getElementById('temple-timer-start').onclick = e => {
+      if (tInt) { clearInterval(tInt); tInt = null; e.target.textContent = 'Iniciar campana'; return; }
+      let sec = tMins * 60;
+      playBowl(selectedBowlFreq, 7, 0.9);
+      e.target.textContent = 'Detener';
+      tInt = setInterval(() => {
+        sec--;
+        document.getElementById('temple-timer-display').textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+        if (sec <= 0) {
+          clearInterval(tInt); tInt = null; e.target.textContent = 'Iniciar campana';
+          playBowl(selectedBowlFreq, 8, 1);
+          setTimeout(() => playBowl(selectedBowlFreq * 1.5, 7, 0.65), 1100);
+          setTimeout(() => playBowl(selectedBowlFreq * 2, 7, 0.45), 2200);
+          showToast('Tiempo de presencia completado.');
+        }
+      }, 1000);
+    };
+
+    document.getElementById('sound-stop-all').onclick = () => {
+      stopAllSoundLayers();
+      clearInterval(tInt); tInt = null;
+      if (bRunning) document.getElementById('temple-breath-start').click();
+      showToast('Todo silenciado.');
+    };
+
+    /* ==========================================================================
+       5. KEYS MODAL & SENDA CONSTELLATION
+       ========================================================================== */
+    function renderKeys() {
+      const grid = document.getElementById('keys-grid');
+      grid.innerHTML = KEYS_DATA.map(k => `
+        <div class="key-card">
+          <div class="row-between">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.25">${k.glyph}</svg>
+            <span class="ritual-meta">${k.sutil}</span>
+          </div>
+          <h3 class="serif" style="font-size:23px;">${k.name}</h3>
+          <p class="small" style="color:var(--text);">${k.essence}</p>
+          <p class="small muted">${k.daily}</p>
+          <p class="serif" style="font-size:17px; color:var(--gold); font-style:italic;">«${k.q}»</p>
+          <button class="btn-subtle" type="button" style="align-self:flex-start; padding-left:0;" data-key-rit="${k.ritual}">Practicar su ritual →</button>
+        </div>`).join('');
+      grid.querySelectorAll('[data-key-rit]').forEach(b => b.onclick = () => {
+        document.getElementById('modal-keys').classList.remove('open');
+        openRitual(b.dataset.keyRit);
+      });
+    }
+
+    function renderSendaConstellation() {
+      const svg = document.getElementById('senda-constellation');
+      const count = Math.min(18, state.ritualsCompleted);
+      const pts = Array.from({ length: count }, (_, i) => ({
+        x: 26 + ((i * 53) % 268),
+        y: 20 + ((i * 31) % 70)
+      }));
+      let out = '';
+      for (let i = 1; i < pts.length; i++) {
+        out += `<line x1="${pts[i - 1].x}" y1="${pts[i - 1].y}" x2="${pts[i].x}" y2="${pts[i].y}" stroke="var(--border-strong)" stroke-width="0.9"/>`;
+      }
+      pts.forEach(p => {
+        out += `<circle cx="${p.x}" cy="${p.y}" r="3.2" fill="var(--gold)"/>`;
+      });
+      if (!pts.length) {
+        out = `<circle cx="160" cy="55" r="4" fill="var(--gold)" opacity="0.45"/>`;
+      }
+      svg.innerHTML = out;
+      document.getElementById('senda-summary').textContent = `${state.ritualsCompleted} rituales vividos · ${state.minutesPresent} min de presencia`;
+    }
+
+    /* ==========================================================================
+       INIT
+       ========================================================================== */
+    applyThemeAndPrefs();
+  </script>
+</body>
+</html>
